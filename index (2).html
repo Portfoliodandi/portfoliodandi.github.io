@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dandi · Marketing Communication & Graphic Design</title>
+<meta name="description" content="Portfolio Dandi: marketing communication dan desain grafis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E7E2FF; --surface:#FFFFFF; --ink:#1C1650; --muted:#5B5588; --line:#C4BBF0; --pink:#FF5C7A; --yellow:#FFD84D; --on-pink:#1C1650;
+  --display:"Syne",system-ui,sans-serif; --body:"DM Sans",system-ui,sans-serif; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14103A; --surface:#1E1950; --ink:#F1EEFF; --muted:#A9A2DB; --line:#332D6E; --pink:#FF7C93; color-scheme:dark}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+h2{font:800 clamp(2rem,5vw,3rem)/1.05 var(--display);letter-spacing:-.02em;margin:0 0 2rem}
+section{padding:4.5rem 0}
+
+/* Nav */
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between;padding:1.25rem 0}
+nav strong{font:800 1.2rem var(--display)}
+nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* Hero */
+.hero{position:relative;padding:4rem 0 5rem;overflow:hidden}
+.hero h1{font:800 clamp(3.4rem,13vw,9rem)/.9 var(--display);letter-spacing:-.04em;margin:0 0 1.5rem;position:relative;z-index:1}
+.hero .role{font:700 clamp(1.1rem,3vw,1.6rem)/1.3 var(--display);margin:0 0 1rem;position:relative;z-index:1}
+.hero .intro{max-width:34rem;color:var(--muted);margin:0 0 2rem;position:relative;z-index:1}
+.badge{position:absolute;right:max(1.25rem,calc(50% - 500px));top:2rem;width:clamp(9rem,22vw,13.5rem);aspect-ratio:1;border-radius:50%;background:var(--yellow);color:#1C1650;display:grid;place-items:center;text-align:center;font:800 clamp(1rem,2.4vw,1.35rem)/1.15 var(--display);padding:1rem;transform:rotate(-8deg)}
+.btn{display:inline-block;background:var(--pink);color:var(--on-pink);font-weight:700;padding:.85rem 1.5rem;border-radius:999px;text-decoration:none;position:relative;z-index:1}
+.btn:hover{filter:brightness(1.06)}
+.btn.line{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:.5rem}
+
+/* Karya */
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.work{display:block;text-decoration:none}
+.work:first-child{grid-column:1/-1}
+.thumb{aspect-ratio:4/3;border-radius:18px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:1.5rem;font:800 clamp(1.5rem,4vw,2.6rem)/1.05 var(--display);color:#1C1650}
+.work:first-child .thumb{aspect-ratio:21/9}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;margin:-1.5rem;max-width:none}
+.thumb.img{padding:0}
+.thumb.img img{margin:0}
+.work h3{font:700 1.2rem var(--display);margin:.9rem 0 .15rem}
+.work p{margin:0;color:var(--muted);font-size:.95rem}
+.work .tag{font-weight:700;color:var(--ink)}
+
+/* Tentang */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.about p{margin:0 0 1rem;max-width:34rem}
+.facts{margin:0;padding:1.5rem;background:var(--surface);border-radius:18px;list-style:none}
+.facts li{padding:.6rem 0;border-bottom:1.5px solid var(--line);display:flex;justify-content:space-between;gap:1rem}
+.facts li:last-child{border:0}
+.facts span{color:var(--muted)}
+
+/* Skill */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.skills div{background:var(--surface);border-radius:18px;padding:1.5rem}
+.skills h3{font:700 1.15rem var(--display);margin:0 0 .8rem}
+.skills ul{margin:0;padding:0;list-style:none}
+.skills li{padding:.3rem 0}
+
+/* Pengalaman */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.cols h3{font:700 1.3rem var(--display);margin:0 0 1.25rem}
+.tl{list-style:none;margin:0;padding:0 0 0 1.25rem;border-left:3px solid var(--pink)}
+.tl li{margin-bottom:1.75rem;position:relative}
+.tl li::before{content:"";position:absolute;left:calc(-1.25rem - 8px);top:.55rem;width:13px;height:13px;border-radius:50%;background:var(--yellow);border:3px solid var(--bg)}
+.tl b{display:block;font-size:1.1rem}
+.tl .when{color:var(--muted);font-size:.92rem}
+.tl p{margin:.3rem 0 0;max-width:30rem}
+
+/* Kontak */
+.contact{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(2rem,6vw,4rem)}
+.contact h2{color:var(--yellow);margin-bottom:1rem}
+.contact p{max-width:30rem;margin:0 0 2rem;opacity:.85}
+.links{display:flex;flex-wrap:wrap;gap:.75rem}
+.links a{border:2px solid var(--bg);border-radius:999px;padding:.6rem 1.2rem;text-decoration:none;font-weight:700}
+.links a:hover{background:var(--yellow);border-color:var(--yellow);color:#1C1650}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.92rem}
+
+@media (max-width:760px){
+  .works,.about,.skills,.cols{grid-template-columns:1fr}
+  .work:first-child .thumb{aspect-ratio:4/3}
+  .badge{position:relative;right:auto;top:auto;margin:0 0 1.5rem auto;display:grid}
+  .btn.line{margin:.6rem 0 0}
+  section{padding:3rem 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Navigasi utama">
+    <strong id="navName"></strong>
+    <ul><li><a href="#karya">Karya</a></li><li><a href="#tentang">Tentang</a></li><li><a href="#skill">Skill</a></li><li><a href="#pengalaman">Pengalaman</a></li><li><a href="#kontak">Kontak</a></li></ul>
+  </nav>
+
+  <header class="hero">
+    <div class="badge" id="badge"></div>
+    <h1 id="name"></h1>
+    <p class="role" id="role"></p>
+    <p class="intro" id="intro"></p>
+    <a class="btn" href="#karya">Lihat karya</a><a class="btn line" href="#kontak">Hubungi gue</a>
+  </header>
+
+  <section id="karya"><h2>Karya pilihan</h2><div class="works" id="works"></div></section>
+  <section id="tentang"><h2>Tentang</h2><div class="about"><div id="aboutText"></div><ul class="facts" id="facts"></ul></div></section>
+  <section id="skill"><h2>Skill</h2><div class="skills" id="skills"></div></section>
+  <section id="pengalaman"><h2>Pengalaman dan pendidikan</h2><div class="cols"><div><h3>Pengalaman kerja</h3><ol class="tl" id="exp"></ol></div><div><h3>Pendidikan</h3><ol class="tl" id="edu"></ol></div></div></section>
+  <section id="kontak"><div class="contact"><h2 id="cTitle"></h2><p id="cText"></p><div class="links" id="links"></div></div></section>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+/* =====================================================
+   SEMUA ISI WEBSITE ADA DI SINI. Ganti teks di dalam tanda kutip.
+   Isi di bawah ini masih contoh, jadi ganti semuanya dengan data lo.
+   ===================================================== */
+const DATA = {
+  nama: "Dandi",
+  peran: "Marketing Communication & Graphic Designer",
+  intro: "Gue bantu brand tampil jelas dan diingat lewat strategi komunikasi dan desain visual yang konsisten.",
+  badge: "Terbuka untuk proyek",
+
+  /* Karya: tambah atau hapus blok { } sesuka lo.
+     gambar: isi path file di folder images, misalnya "images/karya1.jpg". Kosongkan "" kalau belum ada. */
+  karya: [
+    { judul: "Rebranding Kopi Senja", kategori: "Identitas visual", tahun: "2026", deskripsi: "Logo, palet warna, dan kemasan untuk kedai kopi lokal.", gambar: "", link: "" },
+    { judul: "Kampanye Ramadan Sale", kategori: "Marketing campaign", tahun: "2026", deskripsi: "Konsep, materi sosial media, dan banner promosi.", gambar: "", link: "" },
+    { judul: "Poster Event Kampus", kategori: "Desain grafis", tahun: "2025", deskripsi: "Rangkaian poster dan feed Instagram untuk acara tahunan.", gambar: "", link: "" },
+    { judul: "Company Profile UMKM", kategori: "Desain editorial", tahun: "2025", deskripsi: "Layout 16 halaman dengan bahasa visual yang rapi.", gambar: "", link: "" }
+  ],
+
+  tentang: [
+    "Halo, gue Dandi. Tulis di sini cerita singkat tentang diri lo: apa yang lo kerjain, apa yang lo suka dari dunia marketing dan desain, dan jenis proyek yang lo cari.",
+    "Paragraf kedua bisa berisi cara kerja lo, misalnya mulai dari riset audiens, lalu konsep, lalu eksekusi visual."
+  ],
+  fakta: [
+    ["Lokasi", "Depok, Jawa Barat"],
+    ["Pengalaman", "3 tahun"],
+    ["Status", "Terbuka untuk freelance dan full-time"]
+  ],
+
+  skill: [
+    { judul: "Marketing communication", isi: ["Strategi konten", "Copywriting", "Social media management", "Campaign planning", "Analisis performa"] },
+    { judul: "Desain grafis", isi: ["Brand identity", "Poster dan banner", "Layout editorial", "Desain kemasan", "Konten sosial media"] },
+    { judul: "Tools", isi: ["Adobe Photoshop", "Adobe Illustrator", "Figma", "Canva", "Meta Business Suite"] }
+  ],
+
+  pengalaman: [
+    { judul: "Marketing Communication Specialist", tempat: "Nama Perusahaan", waktu: "2024 - sekarang", isi: "Pegang strategi konten dan desain materi promosi untuk semua kanal digital." },
+    { judul: "Graphic Designer", tempat: "Nama Agensi", waktu: "2022 - 2024", isi: "Bikin identitas visual dan materi kampanye untuk klien dari berbagai industri." }
+  ],
+  pendidikan: [
+    { judul: "S1 Ilmu Komunikasi", tempat: "Nama Universitas", waktu: "2018 - 2022", isi: "Konsentrasi Public Relations dan Marketing Communication." },
+    { judul: "Kursus Desain Grafis", tempat: "Nama Lembaga", waktu: "2021", isi: "" }
+  ],
+
+  kontak: {
+    judul: "Yuk ngobrol soal proyek lo",
+    teks: "Lagi butuh bantuan branding, kampanye, atau materi visual? Hubungi gue lewat salah satu jalur di bawah.",
+    /* WhatsApp: pakai format 62 tanpa 0 di depan dan tanpa tanda +. Hapus baris yang nggak dipakai. */
+    link: [
+      { label: "WhatsApp", href: "https://wa.me/6281234567890" },
+      { label: "Email", href: "mailto:emailkamu@gmail.com" },
+      { label: "Instagram", href: "https://instagram.com/usernamekamu" },
+      { label: "LinkedIn", href: "https://linkedin.com/in/usernamekamu" },
+      { label: "Behance", href: "https://behance.net/usernamekamu" }
+    ]
+  }
+};
+
+/* ---------- Bagian di bawah ini nggak perlu diubah ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^(https?:|mailto:|tel:)/.test(u) ? u : "#";
+const BLOCKS = ["#FFD84D", "#FF5C7A", "#9FE3C8", "#B9A8FF"];
+
+document.title = DATA.nama + " · " + DATA.peran;
+$("navName").textContent = DATA.nama;
+$("name").textContent = DATA.nama;
+$("role").textContent = DATA.peran;
+$("intro").textContent = DATA.intro;
+$("badge").textContent = DATA.badge;
+$("foot").textContent = "© " + new Date().getFullYear() + " " + DATA.nama;
+
+$("works").innerHTML = DATA.karya.map((k, i) => {
+  const thumb = k.gambar
+    ? `<div class="thumb img"><img src="${esc(k.gambar)}" alt="${esc(k.judul)}" loading="lazy"></div>`
+    : `<div class="thumb" style="background:${BLOCKS[i % BLOCKS.length]}">${esc(k.judul)}</div>`;
+  const tag = k.link ? "a" : "div";
+  const href = k.link ? ` href="${esc(safeUrl(k.link))}" rel="noopener"` : "";
+  return `<${tag} class="work"${href}>${thumb}<h3>${esc(k.judul)}</h3><p><span class="tag">${esc(k.kategori)}</span> · ${esc(k.tahun)}</p><p>${esc(k.deskripsi)}</p></${tag}>`;
+}).join("");
+
+$("aboutText").innerHTML = DATA.tentang.map(p => `<p>${esc(p)}</p>`).join("");
+$("facts").innerHTML = DATA.fakta.map(f => `<li><span>${esc(f[0])}</span><b>${esc(f[1])}</b></li>`).join("");
+
+$("skills").innerHTML = DATA.skill.map(s => `<div><h3>${esc(s.judul)}</h3><ul>${s.isi.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+
+const tl = x => `<li><b>${esc(x.judul)}</b><span class="when">${esc(x.tempat)} · ${esc(x.waktu)}</span>${x.isi ? `<p>${esc(x.isi)}</p>` : ""}</li>`;
+$("exp").innerHTML = DATA.pengalaman.map(tl).join("");
+$("edu").innerHTML = DATA.pendidikan.map(tl).join("");
+
+$("cTitle").textContent = DATA.kontak.judul;
+$("cText").textContent = DATA.kontak.teks;
+$("links").innerHTML = DATA.kontak.link.map(l => `<a href="${esc(safeUrl(l.href))}" rel="noopener">${esc(l.label)}</a>`).join("");
+</script>
+</body>
+</html>
