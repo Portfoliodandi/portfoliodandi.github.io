@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dandi · Marketing Communication & Graphic Design</title>
-<meta name="description" content="Portfolio Dandi: marketing communication dan desain grafis.">
+<title>Muhammad Dandi N. · Marketing Communication Manager</title>
+<meta name="description" content="Portfolio Muhammad Dandi N.: Marketing Communication Manager dengan pengalaman lebih dari 5 tahun.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
@@ -143,7 +143,7 @@ footer{background:var(--ink);color:var(--paper);padding:1.5rem 0 2.5rem;border-t
 <body>
 <nav class="nav" aria-label="Navigasi utama">
   <strong id="navName"></strong>
-  <ul><li><a href="#karya">Karya</a></li><li><a href="#tentang">Tentang</a></li><li><a href="#skill">Skill</a></li><li><a href="#pengalaman">Pengalaman</a></li><li><a class="cta" href="#kontak">Hubungi gue</a></li></ul>
+  <ul><li><a href="#karya">Hasil kerja</a></li><li><a href="#tentang">Tentang</a></li><li><a href="#skill">Skill</a></li><li><a href="#pengalaman">Pengalaman</a></li><li><a class="cta" href="#kontak">Hubungi saya</a></li></ul>
 </nav>
 
 <header class="hero"><div class="wrap">
@@ -151,14 +151,14 @@ footer{background:var(--ink);color:var(--paper);padding:1.5rem 0 2.5rem;border-t
   <p class="pill" id="role"></p>
   <h1 class="name" id="name"></h1>
   <p class="intro" id="intro"></p>
-  <a class="btn" href="#karya">Lihat karya</a><a class="btn alt" href="#kontak">Ajak kerja bareng</a>
+  <a class="btn" href="#karya">Lihat hasil kerja</a><a class="btn alt" href="#kontak">Ajak kerja bareng</a>
   <div class="tape" id="tape" aria-hidden="true"></div>
 </div></header>
 
 <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 
-<section id="karya"><div class="wrap"><h2 class="label">Karya pilihan</h2><div class="works" id="works"></div></div></section>
-<section id="tentang"><div class="wrap"><h2 class="label">Tentang gue</h2><div class="about"><div id="aboutText"></div><ul class="facts" id="facts"></ul></div></div></section>
+<section id="karya"><div class="wrap"><h2 class="label">Hasil kerja</h2><div class="works" id="works"></div></div></section>
+<section id="tentang"><div class="wrap"><h2 class="label">Tentang saya</h2><div class="about"><div id="aboutText"></div><ul class="facts" id="facts"></ul></div></div></section>
 <section id="skill"><div class="wrap"><h2 class="label">Skill</h2><div class="skills" id="skills"></div></div></section>
 <section id="pengalaman"><div class="wrap"><h2 class="label">Jejak langkah</h2><div class="cols"><div><h3>Pengalaman kerja</h3><div id="exp"></div></div><div><h3>Pendidikan</h3><div id="edu"></div></div></div></div></section>
 <section id="kontak"><div class="wrap contact"><h2 class="label" id="cTitle"></h2><p id="cText"></p><div class="links" id="links"></div></div></section>
@@ -171,55 +171,55 @@ footer{background:var(--ink);color:var(--paper);padding:1.5rem 0 2.5rem;border-t
    ===================================================== */
 const DATA = {
   nama: "Dandi",
-  peran: "Marketing Communication & Graphic Designer",
-  intro: "Gue bantu brand tampil jelas dan diingat lewat strategi komunikasi dan desain visual yang konsisten.",
-  badge: "Terbuka untuk proyek",
-  tape: "Marcom + Desain",
+  namaLengkap: "Muhammad Dandi N.",
+  peran: "Marketing Communication Manager",
+  intro: "Lebih dari 5 tahun merancang strategi komunikasi terpadu yang menaikkan brand awareness, engagement, dan lead generation.",
+  badge: "Terbuka untuk peluang",
+  tape: "Data + Storytelling",
 
-  /* Karya: tambah atau hapus blok { } sesuka lo.
+  /* Hasil kerja: tambah atau hapus blok { } sesuka lo.
      gambar: isi path file, misalnya "images/karya1.jpg". Kosongkan "" kalau belum ada. */
   karya: [
-    { judul: "Rebranding Kopi Senja", kategori: "Identitas visual", tahun: "2026", deskripsi: "Logo, palet warna, dan kemasan untuk kedai kopi lokal.", gambar: "", link: "" },
-    { judul: "Kampanye Ramadan Sale", kategori: "Marketing campaign", tahun: "2026", deskripsi: "Konsep, materi sosial media, dan banner promosi.", gambar: "", link: "" },
-    { judul: "Poster Event Kampus", kategori: "Desain grafis", tahun: "2025", deskripsi: "Rangkaian poster dan feed Instagram untuk acara tahunan.", gambar: "", link: "" },
-    { judul: "Company Profile UMKM", kategori: "Desain editorial", tahun: "2025", deskripsi: "Layout 16 halaman dengan bahasa visual yang rapi.", gambar: "", link: "" }
+    { judul: "Engagement naik 226% per tahun", kategori: "Social media", tahun: "2021 sampai sekarang", deskripsi: "Strategi komunikasi terpadu di PT Sumber Data Indonesia untuk Instagram, TikTok, website, dan ads.", gambar: "", link: "" },
+    { judul: "2,2 juta views per tahun", kategori: "Konten digital", tahun: "2021 sampai sekarang", deskripsi: "Produksi konten digital bersama tim 6 orang yang terdiri dari content, design, social media, dan PR.", gambar: "", link: "" },
+    { judul: "74 ribu web visitor per tahun", kategori: "Website", tahun: "2021 sampai sekarang", deskripsi: "Kenaikan kunjungan website, dipantau lewat laporan KPI bulanan dan tahunan ke manajemen.", gambar: "", link: "" },
+    { judul: "Event perusahaan", kategori: "Event", tahun: "2021 sampai sekarang", deskripsi: "Launching, gathering, gala dinner, dan sponsorship.", gambar: "", link: "" },
+    { judul: "Kampanye seller Tokopedia", kategori: "Campaign e-commerce", tahun: "2018 sampai 2020", deskripsi: "Flash Sale, Waktu Indonesia Belanja, Promo Bundling, dan Voucher Toko.", gambar: "", link: "" }
   ],
 
   tentang: [
-    "Halo, gue Dandi. Tulis di sini cerita singkat tentang diri lo: apa yang lo kerjain, apa yang lo suka dari dunia marketing dan desain, dan jenis proyek yang lo cari.",
-    "Paragraf kedua bisa berisi cara kerja lo, misalnya mulai dari riset audiens, lalu konsep, lalu eksekusi visual."
+    "Saya Marketing Communication dengan pengalaman lebih dari 5 tahun merancang strategi komunikasi terpadu untuk meningkatkan brand awareness, engagement, dan lead generation.",
+    "Saya terbiasa mengelola tim kreatif, kampanye digital dan offline, serta berkolaborasi lintas divisi untuk mencapai target bisnis. Pendekatan saya berbasis data dan kuat di creative storytelling."
   ],
   fakta: [
-    ["Lokasi", "Depok, Jawa Barat"],
-    ["Pengalaman", "3 tahun"],
-    ["Status", "Terbuka untuk freelance dan full-time"]
+    ["Posisi sekarang", "Manager Marketing Communication"],
+    ["Pengalaman", "Lebih dari 5 tahun"],
+    ["Tim", "Memimpin 6 orang"]
   ],
 
   skill: [
-    { judul: "Marketing communication", isi: ["Strategi konten", "Copywriting", "Social media management", "Campaign planning", "Analisis performa"] },
-    { judul: "Desain grafis", isi: ["Brand identity", "Poster dan banner", "Layout editorial", "Desain kemasan", "Konten sosial media"] },
-    { judul: "Tools", isi: ["Adobe Photoshop", "Adobe Illustrator", "Figma", "Canva", "Meta Business Suite"] }
+    { judul: "Keahlian", isi: ["Copywriting", "Storytelling", "Strategic Planning", "Presentation Skill", "Public Speaking"] },
+    { judul: "Desain dan video", isi: ["Canva", "Figma", "Adobe Illustrator", "Adobe Photoshop", "Adobe After Effects", "Adobe Premiere", "SketchUp"] },
+    { judul: "Marketing dan kerja", isi: ["Meta Ads", "Google Analytics", "Trello", "Acrobat", "Microsoft Office"] }
   ],
 
   pengalaman: [
-    { judul: "Marketing Communication Specialist", tempat: "Nama Perusahaan", waktu: "2024 sampai sekarang", isi: "Pegang strategi konten dan desain materi promosi untuk semua kanal digital." },
-    { judul: "Graphic Designer", tempat: "Nama Agensi", waktu: "2022 sampai 2024", isi: "Bikin identitas visual dan materi kampanye untuk klien dari berbagai industri." }
+    { judul: "Manager Marketing Communication", tempat: "PT Sumber Data Indonesia, Jakarta", waktu: "Jan 2021 sampai sekarang", isi: "Menyusun strategi marketing communication tahunan, memimpin tim 6 orang, mengawasi konten digital dan kampanye offline, serta melaporkan performa KPI ke manajemen." },
+    { judul: "Consultant", tempat: "PT Tokopedia, Bogor", waktu: "Feb 2018 sampai Nov 2020", isi: "Mendampingi seller soal strategi pemasaran, optimasi toko, dan penjualan, serta menyusun campaign dan rekomendasi pricing, promo, dan konten visual." },
+    { judul: "Sosial Media", tempat: "STTI NIIT I-Tech, Jakarta", waktu: "Jun 2017", isi: "Mengelola sosial media resmi kampus dan menjalankan kampanye digital Penerimaan Mahasiswa Baru." }
   ],
   pendidikan: [
-    { judul: "S1 Ilmu Komunikasi", tempat: "Nama Universitas", waktu: "2018 sampai 2022", isi: "Konsentrasi Public Relations dan Marketing Communication." },
-    { judul: "Kursus Desain Grafis", tempat: "Nama Lembaga", waktu: "2021", isi: "" }
+    { judul: "Pemasaran IT", tempat: "SMK Wikrama Bogor, Bogor", waktu: "Apr 2016 sampai Jun 2018", isi: "" }
   ],
 
   kontak: {
-    judul: "Yuk ngobrol soal proyek lo",
-    teks: "Lagi butuh bantuan branding, kampanye, atau materi visual? Hubungi gue lewat salah satu jalur di bawah.",
+    judul: "Mari bicara soal kerja sama",
+    teks: "Butuh strategi komunikasi, kampanye, atau materi visual untuk brand Anda? Hubungi saya lewat salah satu jalur di bawah.",
     /* WhatsApp: pakai format 62 tanpa 0 di depan dan tanpa tanda +. Hapus baris yang nggak dipakai. */
     link: [
-      { label: "WhatsApp", href: "https://wa.me/6281234567890" },
-      { label: "Email", href: "mailto:emailkamu@gmail.com" },
-      { label: "Instagram", href: "https://instagram.com/usernamekamu" },
-      { label: "LinkedIn", href: "https://linkedin.com/in/usernamekamu" },
-      { label: "Behance", href: "https://behance.net/usernamekamu" }
+      { label: "WhatsApp", href: "https://wa.me/62895349179082" },
+      { label: "Email", href: "mailto:muhammaddandinugroho19@gmail.com" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/muhammad-dandi-nugroho-32012a2" }
     ]
   }
 };
@@ -230,14 +230,15 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const safeUrl = u => /^(https?:|mailto:|tel:)/.test(u) ? u : "#";
 const BLOCKS = ["#FFE14D", "#4DF0B8", "#DCD6FF", "#4D6BFF"];
 
-document.title = DATA.nama + " · " + DATA.peran;
+const FULL = DATA.namaLengkap || DATA.nama;
+document.title = FULL + " · " + DATA.peran;
 $("navName").textContent = DATA.nama;
 $("name").textContent = DATA.nama;
 $("role").textContent = DATA.peran;
 $("intro").textContent = DATA.intro;
 $("badge").textContent = DATA.badge;
 $("tape").textContent = DATA.tape || "";
-$("foot").textContent = "© " + new Date().getFullYear() + " " + DATA.nama;
+$("foot").textContent = "© " + new Date().getFullYear() + " " + FULL;
 
 const words = DATA.skill.flatMap(s => s.isi);
 const row = words.map(w => `<span>${esc(w)} ✦</span>`).join("");
