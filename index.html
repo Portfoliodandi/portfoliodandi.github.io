@@ -95,12 +95,20 @@ img{display:block;max-width:100%}
 .hero-copy{padding-bottom:5rem}
 .hi{color:var(--muted);font-size:1.15rem;margin-bottom:.4rem}
 .hero h1{font:700 clamp(2.5rem,6.1vw,5.4rem)/1.02 var(--display);letter-spacing:-.035em;margin-bottom:1.1rem}
-.role{font:500 clamp(1.05rem,2vw,1.4rem) var(--display);color:var(--lime-text);margin-bottom:1.3rem}
+.role{font:500 clamp(1.05rem,2vw,1.4rem)/1.35 var(--display);color:var(--lime-text);margin-bottom:1.3rem;min-height:1.4em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.caret{display:inline-block;width:3px;height:1.05em;background:var(--lime-text);margin-left:4px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btn:hover svg.dl{transform:translateY(3px)}
+.no-photo .arch{display:grid;place-items:center}
+.no-photo .arch::after{content:"MD";font:800 clamp(3rem,9vw,6rem) var(--display);color:rgba(10,11,9,.85)}
 .lead{max-width:34rem;color:var(--muted);font-size:1.12rem;margin-bottom:2rem}
 .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:2rem}
 .social{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
-.social a{border-radius:999px;padding:.35rem .95rem;font-size:.92rem;font-weight:500;color:var(--muted)}
-.social a:hover{color:var(--ink);box-shadow:var(--glow)}
+.ico{width:2.8rem;height:2.8rem;display:grid;place-items:center;border-radius:50%;color:var(--ink);transition:transform var(--t) var(--ease),box-shadow var(--t),background var(--t),color var(--t)}
+.ico svg{width:1.2rem;height:1.2rem}
+.ico:hover{transform:translateY(-3px);box-shadow:var(--glow);color:var(--lime-text)}
+.f-icons{display:flex;gap:.5rem;flex-wrap:wrap}
 .brands{color:var(--muted);font-size:.92rem;max-width:34rem}
 .brands b{color:var(--ink);font-weight:600}
 .hero-photo{position:relative;min-height:480px;display:flex;align-items:flex-end;justify-content:center}
@@ -307,6 +315,7 @@ html.js [data-reveal].in{opacity:1;transform:none}
   .skill:last-child{grid-column:auto}
   .chip.c1{left:0}.chip.c2{right:0;top:4%}.chip.c3{display:none}
   .hero{padding-top:7rem}
+  .role{min-height:2.7em}
   .sec{padding:4.5rem 0}
   .m-body{padding:1.4rem}
   .tape{margin:0 -2rem}
@@ -317,7 +326,7 @@ html.js [data-reveal].in{opacity:1;transform:none}
   html{scroll-behavior:auto}
   html.js [data-hero]{animation:none}
   html.js [data-reveal]{opacity:1;transform:none;transition:none}
-  .track{animation:none}.tape{overflow-x:auto}
+  .track{animation:none}.tape{overflow-x:auto}.caret{animation:none}
   *{transition-duration:.01ms!important}
   .modal[open],.modal[open]::backdrop{animation:none}
 }
@@ -359,17 +368,17 @@ html.js [data-reveal].in{opacity:1;transform:none}
       <div class="hero-copy">
         <p class="hi" data-hero style="--d:0" data-i18n="hero.hi"></p>
         <h1 id="h1" data-hero style="--d:1">Muhammad Dandi</h1>
-        <p class="role" data-hero style="--d:2">Marketing Communication Manager</p>
+        <p class="role" data-hero style="--d:2"><span class="sr">Marketing Communication Manager</span><span id="typed" aria-hidden="true"></span><i class="caret" aria-hidden="true"></i></p>
         <p class="lead" data-hero style="--d:3" data-i18n="hero.desc"></p>
         <div class="cta-row" data-hero style="--d:4">
-          <a class="btn btn-lime" href="#projects"><span data-i18n="hero.work"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-          <a class="btn btn-glass" href="#contact"><span data-i18n="hero.talk"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <a class="btn btn-lime" href="CV-Muhammad-Dandi.pdf" download="CV-Muhammad-Dandi.pdf"><span data-i18n="hero.cv"></span><svg class="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a>
         </div>
         <ul class="social" data-hero style="--d:5" id="heroSocial"></ul>
+        <p class="brands" data-hero style="--d:6"><b data-i18n="hero.brands"></b> Zetta, Makan Bagya, Coffee Work, CV Apik, Ayam Panggang Mbah Mo, Skala Net, Bimbel Akses.</p>
       </div>
       <div class="hero-photo" data-hero style="--d:3">
         <div class="arch" aria-hidden="true"></div>
-        <img src="foto.webp" width="550" height="800" alt="Foto Muhammad Dandi" fetchpriority="high">
+        <img src="images/foto.webp" width="550" height="800" alt="Foto Muhammad Dandi" fetchpriority="high">
         <div class="chip glass c1"><strong id="c1v"></strong><span id="c1l"></span></div>
         <div class="chip glass c2"><strong id="c2v"></strong><span id="c2l"></span></div>
         <div class="chip glass c3"><strong id="c3v"></strong><span id="c3l"></span></div>
@@ -382,7 +391,7 @@ html.js [data-reveal].in{opacity:1;transform:none}
   <section id="about" class="sec" aria-labelledby="aboutT">
     <div class="wrap about-grid">
       <div class="about-photo" data-reveal>
-        <div class="frame"><img src="foto-2.webp" width="306" height="585" alt="" loading="lazy"></div>
+        <div class="frame"><img src="images/foto-2.webp" width="306" height="585" alt="" loading="lazy"></div>
         <div class="badge-card glass"><strong>5+</strong><span data-i18n="about.badge"></span></div>
       </div>
       <div class="about-copy" data-reveal style="--d:2">
@@ -432,7 +441,7 @@ html.js [data-reveal].in{opacity:1;transform:none}
           <h2 data-i18n="banner.title"></h2>
           <a class="btn" id="bannerWa" href="#" rel="noopener" target="_blank"><span data-i18n="banner.btn"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
         </div>
-        <img src="images/images/foto-2.webp" width="550" height="800" alt="" loading="lazy">
+        <img src="images/foto.webp" width="550" height="800" alt="" loading="lazy">
       </div>
       <div class="contact-grid">
         <div data-reveal>
@@ -507,11 +516,11 @@ id:{
  "skip":"Lewati ke konten utama",
  "nav.home":"Beranda","nav.about":"Tentang","nav.exp":"Pengalaman","nav.skills":"Keahlian","nav.projects":"Proyek","nav.contact":"Kontak","nav.cta":"Hubungi saya",
  "theme.toggle":"Ganti tema terang atau gelap","menu.open":"Buka menu","menu.close":"Tutup menu",
- "hero.hi":"Halo, saya","hero.desc":"Saya membantu berbagai merek dan bisnis meningkatkan kesadaran serta keterlibatan audiens melalui strategi komunikasi yang kreatif dan terukur. Mari ubah ide-ide brilian menjadi kampanye yang sukses..",
- "hero.work":"Lihat karya saya","hero.talk":"Mari terhubung","hero.scroll":"Turun ke proyek",
+ "hero.hi":"Halo, saya","hero.desc":"Saya membantu brand dan bisnis meningkatkan brand awareness dan engagement lewat strategi komunikasi yang kreatif dan terukur.",
+ "hero.cv":"Unduh CV","hero.brands":"Brand yang pernah dikerjakan:","hero.scroll":"Turun ke proyek",
  "c1":"tahun pengalaman","c2":"engagement sosial media per tahun","c3":"views sosial media per tahun",
- "about.badge":"tahun merancang komunikasi terpadu","about.title":"Tentang Saya",
- "about.p1":"Saya adalah seorang profesional di bidang komunikasi pemasaran dengan pengalaman lebih dari lima tahun dalam merancang dan menerapkan strategi pemasaran terpadu. Saya mahir mengelola berbagai saluran komunikasi, termasuk pemasaran digital, media sosial, hubungan masyarakat (public relations), dan periklanan. Saya berpengalaman dalam meningkatkan kesadaran merek (brand awareness) serta keterlibatan audiens, sekaligus mencapai target bisnis melalui kampanye yang kreatif dan terukur.",
+ "about.badge":"tahun merancang komunikasi terpadu","about.title":"Kreatif dalam ide, terukur dalam hasil.",
+ "about.p1":"Saya profesional marketing communication dengan pengalaman lebih dari lima tahun merancang dan menjalankan strategi pemasaran terpadu.",
  "about.p2":"Saya mengelola berbagai kanal komunikasi, mulai dari digital marketing, sosial media, desain, public relations, sampai iklan, untuk menaikkan brand awareness dan engagement lewat kampanye yang kreatif dan terukur.",
  "about.quote":"Mari ubah ide-ide brilian menjadi kampanye yang berhasil.","about.interests":"Minat profesional",
  "exp.title":"Pengalaman dan perjalanan karier","exp.intro":"Dari mengelola sosial media kampus sampai memimpin tim marketing communication.",
@@ -535,7 +544,7 @@ en:{
  "nav.home":"Home","nav.about":"About","nav.exp":"Experience","nav.skills":"Skills","nav.projects":"Projects","nav.contact":"Contact","nav.cta":"Let’s connect",
  "theme.toggle":"Switch between light and dark theme","menu.open":"Open menu","menu.close":"Close menu",
  "hero.hi":"Hello, I’m","hero.desc":"I help brands and businesses elevate their brand awareness and engagement through creative and measurable communication strategies.",
- "hero.work":"Explore my work","hero.talk":"Let’s connect","hero.brands":"Brands I’ve worked with:","hero.scroll":"Scroll to projects",
+ "hero.cv":"Download CV","hero.brands":"Brands I’ve worked with:","hero.scroll":"Scroll to projects",
  "c1":"years of experience","c2":"social media engagement per year","c3":"social media views per year",
  "about.badge":"years designing integrated communication","about.title":"Creative in ideas, measurable in results.",
  "about.p1":"I am a marketing communications professional with over five years of experience designing and implementing integrated marketing strategies.",
@@ -713,7 +722,7 @@ function applyLang(){
   const tracks = MARQUEE.map(m => `<span>${esc(tx(m))} ✦</span>`).join("");
   $("#track").innerHTML = tracks + tracks + tracks + tracks;
   $("#interests").innerHTML = INTERESTS.map(i => `<li>${esc(tx(i))}</li>`).join("");
-  renderSocial(); renderTimeline(); renderSkills(); renderMetrics(false); renderFilters(); renderProjects(false); renderSelect();
+  renderSocial(); startTyper(); renderTimeline(); renderSkills(); renderMetrics(false); renderFilters(); renderProjects(false); renderSelect();
   if ($("#pm").open) fillModal(currentIdx);
   ["Name","Email","Msg"].forEach(n => { if ($("#e"+n).dataset.key) $("#e"+n).textContent = t($("#e"+n).dataset.key); });
   if ($("#status").dataset.on) $("#status").textContent = t("f.ok");
@@ -721,12 +730,49 @@ function applyLang(){
 $$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; LS.set("dandi-lang", lang); applyLang(); }));
 
 /* ---------- Sosial dan kontak ---------- */
+const ICONS = {
+ LinkedIn:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
+ Instagram:'<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>',
+ WhatsApp:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.2 8.6c.2 1.4 2.2 3.5 3.9 3.8l.9-.9c.3-.3.7-.3 1 0l1 .8c.3.2.3.7.1 1-.5.7-1.3 1-2.1.9-2.6-.5-4.6-2.6-5-5.2-.1-.8.3-1.6.9-2.1.3-.2.8-.2 1 .1l.8 1c.3.3.3.7 0 1z"/>',
+ Email:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'
+};
+const icoLink = (name, href) => `<a class="ico glass" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${name}" title="${name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg></a>`;
 function renderSocial(){
   const items = [["LinkedIn", CONTACT.linkedin], ["Instagram", CONTACT.instagram], ["WhatsApp", waUrl()], ["Email", "mailto:" + CONTACT.email]];
-  $("#heroSocial").innerHTML = items.map(i => `<li><a class="glass" href="${esc(i[1])}" target="_blank" rel="noopener">${i[0]}</a></li>`).join("");
-  $("#footSocial").innerHTML = `<b>${esc(t("foot.social"))}</b>` + items.map(i => `<a href="${esc(i[1])}" target="_blank" rel="noopener">${i[0]}</a>`).join("");
+  $("#heroSocial").innerHTML = items.map(i => `<li>${icoLink(i[0], i[1])}</li>`).join("");
+  $("#footSocial").innerHTML = `<b>${esc(t("foot.social"))}</b><div class="f-icons">${items.map(i => icoLink(i[0], i[1])).join("")}</div>`;
   const rows = [["Email", CONTACT.email, "mailto:" + CONTACT.email], ["WhatsApp", CONTACT.waText, waUrl()], ["LinkedIn", "Muhammad Dandi N.", CONTACT.linkedin], ["Instagram", CONTACT.instaName, CONTACT.instagram]];
   $("#cLinks").innerHTML = rows.map(r => `<a class="glass" href="${esc(r[2])}" target="_blank" rel="noopener"><span><small>${r[0]}</small><b>${esc(r[1])}</b></span>${ARROW}</a>`).join("");
+}
+
+/* ---------- Teks ketikan di hero. Ganti atau tambah kalimat di TYPED ---------- */
+const TYPED = [
+ ["Marketing Communication Manager","Marketing Communication Manager"],
+ ["Strategi digital campaign","Digital campaign strategy"],
+ ["Pengelolaan sosial media","Social media management"],
+ ["Event dan sponsorship","Events and sponsorship"],
+ ["Desain grafis","Graphic design"]
+];
+let typer = null;
+function startTyper(){
+  clearTimeout(typer);
+  const el = $("#typed"), words = TYPED.map(tx);
+  if (reduce) { el.textContent = words[0]; return; }
+  let w = 0, c = 0, del = false;
+  el.textContent = "";
+  const tick = () => {
+    const word = words[w];
+    if (!del) {
+      c++; el.textContent = word.slice(0, c);
+      if (c === word.length) { del = true; typer = setTimeout(tick, 1900); return; }
+      typer = setTimeout(tick, 75);
+    } else {
+      c--; el.textContent = word.slice(0, c);
+      if (c === 0) { del = false; w = (w + 1) % words.length; typer = setTimeout(tick, 380); return; }
+      typer = setTimeout(tick, 35);
+    }
+  };
+  tick();
 }
 
 /* ---------- Timeline ---------- */
@@ -863,6 +909,9 @@ function observeReveal(instant){
   }
 }
 
+/* Kalau gambar gagal dimuat (misalnya folder images belum terupload), sembunyikan ikon rusak */
+function imgFail(img){ img.style.visibility = "hidden"; if (img.closest(".hero-photo")) img.closest(".hero-photo").classList.add("no-photo"); }
+$$("img").forEach(img => { img.addEventListener("error", () => imgFail(img)); if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) imgFail(img); });
 applyTheme(); applyLang(); observeReveal(); ready = true;
 </script>
 </body>
