@@ -406,6 +406,48 @@ body.pre [data-hero]{animation-play-state:paused}
 #intro.go #iflash{transition:clip-path .9s .45s cubic-bezier(.6,0,.2,1);clip-path:circle(150vmax at var(--sx) var(--sy))}
 #iskip{position:absolute;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 18px;border-radius:999px;color:#F2F5EE;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);cursor:pointer;font:500 .85rem Figtree;z-index:6}
 @media(prefers-reduced-motion:reduce){#intro,#intro *{animation:none!important;transition:none!important}}
+
+/* ===== halaman detail proyek ===== */
+#pd{padding:7.5rem 0 4rem;min-height:70vh}
+.pg-in{animation:pgIn .6s var(--ease) both}
+@keyframes pgIn{from{opacity:0;transform:translateY(18px)}}
+.pd-back{display:inline-flex;align-items:center;gap:.6rem;border-radius:999px;padding:.55rem 1.1rem .55rem .85rem;font-weight:600;margin-bottom:2rem;min-height:44px}
+.pd-back svg{width:1.1rem;height:1.1rem;transition:transform var(--t) var(--ease)}
+.pd-back:hover{box-shadow:var(--glow)}.pd-back:hover svg{transform:translateX(-4px)}
+.pd-head{max-width:54rem;margin-bottom:2.5rem}
+.pd-title{font:700 clamp(2rem,5.4vw,3.8rem)/1.06 var(--display);letter-spacing:-.03em;margin:.9rem 0 1rem}
+.pd-head .lede{color:var(--muted);font-size:1.12rem;max-width:46rem}
+.pd-hero{border-radius:var(--r);overflow:hidden;margin:0 0 2.5rem;cursor:zoom-in;padding:0}
+.pd-hero img,.pd-gal img{display:block;width:100%;height:auto;transition:transform .8s var(--ease)}
+.pd-hero:hover img,.pd-gal figure:hover img{transform:scale(1.03)}
+.pd-hero:hover,.pd-gal figure:hover{box-shadow:var(--glow)}
+.pd-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin-bottom:1.5rem}
+.pd-meta div{border-radius:18px;padding:1rem 1.2rem}
+.pd-meta b{display:block;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lime-text);margin-bottom:.3rem}
+.pd-sec{display:grid;grid-template-columns:minmax(0,.32fr) minmax(0,.68fr);gap:1rem 3rem;padding:2rem 0;border-top:1px solid var(--line)}
+.pd-k{font:700 1.05rem/1.3 var(--display);letter-spacing:-.02em}
+.pd-c{color:var(--muted)}.pd-c p{margin:0;max-width:46rem}
+.pd-c ul.list{margin:0;padding:0;list-style:none}
+.pd-c ul.list li{position:relative;padding-left:1.2rem;margin-bottom:.6rem}
+.pd-c ul.list li::before{content:"";position:absolute;left:0;top:.7em;width:.45rem;height:.45rem;border-radius:50%;background:var(--lime)}
+.pd-c .tags{margin:0 0 1rem;padding:0;list-style:none}.pd-c .tags li{color:var(--ink)}
+.pd-gal{column-count:3;column-gap:1rem;margin:1.2rem 0 0}
+.pd-gal figure{margin:0 0 1rem;break-inside:avoid;border-radius:18px;overflow:hidden;cursor:zoom-in;transition:box-shadow var(--t)}
+.pd-gh{border-top:1px solid var(--line);padding-top:2rem;margin-top:1rem}
+.pd-pn{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem}
+.pd-pn a{border-radius:20px;padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:.3rem;transition:transform var(--t) var(--ease),box-shadow var(--t)}
+.pd-pn a:hover{transform:translateY(-4px);box-shadow:var(--glow)}
+.pd-pn small{color:var(--muted)}.pd-pn b{font:600 1.02rem/1.3 var(--display)}.pd-pn .nx{text-align:right;grid-column:2}
+.lb{border:0;padding:0;background:transparent;width:100vw;height:100vh;max-width:none;max-height:none;color:var(--ink)}
+.lb::backdrop{background:rgba(5,6,5,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lb[open]{display:grid;place-items:center;animation:fade .3s}
+.lb img{max-width:min(94vw,1400px);max-height:80vh;object-fit:contain;border-radius:12px;box-shadow:var(--shadow)}
+.lb-x{position:fixed;top:max(1rem,env(safe-area-inset-top));right:1rem}
+.lb-n{position:fixed;top:50%;translate:0 -50%}.lb-p{left:.8rem}.lb-nx{right:.8rem}
+.lb-cap{position:fixed;left:0;right:0;bottom:calc(1rem + env(safe-area-inset-bottom,0px));text-align:center;color:#cfd6c8;font-size:.92rem;padding:0 4.5rem}
+@media(max-width:820px){.pd-sec{grid-template-columns:1fr}.pd-gal{column-count:2}#pd{padding-top:6.5rem}}
+@media(max-width:520px){.pd-gal{column-count:1}.pd-pn{grid-template-columns:1fr}.pd-pn .nx{grid-column:1;text-align:left}.lb-n{top:auto;bottom:3.6rem;translate:none}}
+@media(prefers-reduced-motion:reduce){.pg-in{animation:none}.lb[open]{animation:none}}
 </style>
 </head>
 <body class="pre">
@@ -557,6 +599,7 @@ body.pre [data-hero]{animation-play-state:paused}
     </div>
   </section>
 </main>
+<main id="pd" hidden tabindex="-1"></main>
 
 <footer>
   <div class="wrap">
@@ -571,22 +614,12 @@ body.pre [data-hero]{animation-play-state:paused}
 
 <button type="button" class="to-top icon-btn glass" id="toTop" data-i18n-label="foot.top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
-<dialog id="pm" class="modal" aria-labelledby="pmTitle">
-  <button type="button" class="icon-btn glass m-close" id="pmClose" data-i18n-label="m.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <img class="m-img" id="pmImg" width="1280" height="720" alt="">
-  <div class="m-body">
-    <div class="meta"><span class="pill" id="pmCat"></span><span id="pmYear"></span></div>
-    <h3 id="pmTitle"></h3>
-    <p class="lede" id="pmDesc"></p>
-    <div id="pmRes"></div>
-    <div id="pmRole"></div>
-    <div id="pmTools"></div>
-    <div id="pmDet"></div>
-    <div class="m-nav">
-      <button type="button" class="btn btn-glass" id="pmPrev"><span data-i18n="m.prev"></span></button>
-      <button type="button" class="btn btn-glass" id="pmNext"><span data-i18n="m.next"></span></button>
-    </div>
-  </div>
+<dialog id="lb" class="lb" aria-label="Image preview">
+  <button type="button" class="icon-btn glass lb-x" id="lbX" data-i18n-label="d.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button type="button" class="icon-btn glass lb-n lb-p" id="lbP" data-i18n-label="m.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <img id="lbImg" alt="">
+  <button type="button" class="icon-btn glass lb-n lb-nx" id="lbN" data-i18n-label="m.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-cap" id="lbCap" aria-live="polite"></div>
 </dialog>
 
 <script>
@@ -621,7 +654,7 @@ id:{
  "exp.title":"Pengalaman dan perjalanan karier","exp.intro":"Dari mengelola sosial media kampus sampai memimpin tim marketing communication.",
  "exp.resp":"Tanggung jawab","exp.ach":"Pencapaian","exp.present":"sekarang","exp.edu":"Pendidikan formal",
  "skills.title":"Keahlian dan bidang kerja","skills.intro":"Dikelompokkan berdasarkan bidang kerja, bukan nilai yang saya beri sendiri.",
- "proj.title":"Proyek pilihan","proj.intro":"Event, campaign, desain, dan iklan yang pernah saya kerjakan. Klik kartu untuk melihat detailnya.","proj.filter":"Filter proyek","proj.detail":"Lihat detail",
+ "proj.title":"Proyek pilihan","proj.intro":"Event, campaign, desain, dan iklan yang pernah saya kerjakan. Klik kartu untuk melihat detailnya.","proj.filter":"Filter proyek","proj.detail":"Lihat detail","d.back":"Kembali ke portofolio","d.overview":"Ringkasan","d.goal":"Latar belakang dan tujuan","d.process":"Konsep dan proses","d.output":"Hasil akhir","d.gallery":"Galeri","d.cat":"Kategori","d.period":"Periode","d.prevp":"Proyek sebelumnya","d.nextp":"Proyek berikutnya","d.close":"Tutup pratinjau","d.zoom":"Perbesar gambar",
  "f.all":"Semua","f.event":"Event","f.campaign":"Campaign","f.design":"Desain","f.visual":"Visual event","f.ads":"Iklan dan SEO",
  "m.close":"Tutup detail proyek","m.prev":"Sebelumnya","m.next":"Berikutnya","m.results":"Hasil","m.role":"Peran dan kontribusi","m.tools":"Tools dan platform","m.details":"Detail",
  "ach.title":"Pencapaian dan sorotan","ach.intro":"Angka di bawah ini berasal dari CV dan laporan di portfolio saya.",
@@ -648,7 +681,7 @@ en:{
  "exp.title":"Experience and career journey","exp.intro":"From running a campus’s social media to leading a marketing communication team.",
  "exp.resp":"Responsibilities","exp.ach":"Key achievements","exp.present":"Present","exp.edu":"Formal education",
  "skills.title":"Skills and expertise","skills.intro":"Grouped by area of work, not by scores I gave myself.",
- "proj.title":"Selected projects","proj.intro":"Events, campaigns, design, and ads I have worked on. Click a card to see the details.","proj.filter":"Project filter","proj.detail":"View details",
+ "proj.title":"Selected projects","proj.intro":"Events, campaigns, design, and ads I have worked on. Click a card to see the details.","proj.filter":"Project filter","proj.detail":"View details","d.back":"Back to portfolio","d.overview":"Overview","d.goal":"Background and goals","d.process":"Concept and process","d.output":"Final output","d.gallery":"Gallery","d.cat":"Category","d.period":"Period","d.prevp":"Previous project","d.nextp":"Next project","d.close":"Close preview","d.zoom":"Enlarge image",
  "f.all":"All","f.event":"Events","f.campaign":"Campaigns","f.design":"Design","f.visual":"Event visuals","f.ads":"Ads and SEO",
  "m.close":"Close project details","m.prev":"Previous","m.next":"Next","m.results":"Results","m.role":"Role and contribution","m.tools":"Tools and platforms","m.details":"Details",
  "ach.title":"Achievements and highlights","ach.intro":"These figures come from my CV and the reports in my portfolio.",
@@ -724,7 +757,7 @@ const PROJECTS = [
  { g:"event", img:"zetta-championship", title:"Zetta Championship", cat:["Event esports","Esports event"], yr:["Agustus 2024","August 2024"],
    desc:["Turnamen esports dengan slogan Never Surrender untuk memperkenalkan Zetta kepada masyarakat Kediri dan sekitarnya.","An esports tournament built around the Never Surrender slogan to introduce Zetta to the people of Kediri and surrounding areas."],
    stats:[["800+ peserta dan penonton","800+ participants and spectators"],["Reach 49K","Reach 49K"],["Impressions 85K","Impressions 85K"],["Engagement 8K","Engagement 8K"],["500 data leads","500 data leads"]], role:ROLE_ZETTA, tools:[],
-   det:()=>[["Menciptakan lingkungan kompetitif dan mengapresiasi pemain terbaik untuk mendukung perkembangan industri esports Indonesia.","Creating a competitive environment and recognizing top players to support the growth of Indonesia’s esports industry."],
+   goal:[["Menciptakan lingkungan kompetitif dan mengapresiasi pemain terbaik untuk mendukung perkembangan industri esports Indonesia.","Creating a competitive environment and recognizing top players to support the growth of Indonesia’s esports industry."],
             ["Slogan Never Surrender menyuarakan semangat kompetitif para gamer dan mendorong mereka terus berjuang meraih kemenangan.","The Never Surrender slogan voices the gamers’ competitive spirit and pushes them to keep fighting for the win."],
             ["Memperkenalkan Zetta by Sumber Data Indonesia, provider internet dengan slogan internet cepat anti sambat, kepada masyarakat Kediri, Jawa Timur, dan sekitarnya.","Introducing Zetta by Sumber Data Indonesia, an internet provider with the slogan fast internet, no complaints, to Kediri, East Java, and the surrounding area."],
             ["Branding lewat event game online karena game online membutuhkan jaringan internet yang cepat.","Branding through an online game event, since online games need a fast internet connection."]] },
@@ -735,13 +768,13 @@ const PROJECTS = [
  { g:"event", img:"kediri-half-marathon", title:"Kediri Half Marathon", cat:["Sponsorship","Sponsorship"], yr:["Mei 2025","May 2025"],
    desc:["Free WiFi zone untuk peserta dan panitia, plus booth interaktif untuk promosi produk Zetta di tengah keramaian lomba.","A free WiFi zone for participants and organizers, plus an interactive booth promoting Zetta products amid the race crowd."],
    stats:[["Reach 20K","Reach 20K"],["Impressions 15K","Impressions 15K"],["Engagement 5K","Engagement 5K"],["150 data leads","150 data leads"],["50 customer promo","50 promo customers"]], role:ROLE_ZETTA, tools:[],
-   det:()=>[["Free WiFi zone mendukung kebutuhan digital peserta dan panitia: registrasi, live update, dan dokumentasi.","A free WiFi zone supported participants and organizers’ digital needs: registration, live updates, and documentation."],
+   process:[["Free WiFi zone mendukung kebutuhan digital peserta dan panitia: registrasi, live update, dan dokumentasi.","A free WiFi zone supported participants and organizers’ digital needs: registration, live updates, and documentation."],
             ["Booth interaktif menjadi titik informasi sekaligus promosi produk Zetta di tengah keramaian peserta dan pengunjung.","An interactive booth served as an information point and a place to promote Zetta products among the crowd."],
             ["Menjangkau target pasar dari berbagai daerah dan memperluas awareness secara nasional.","Reaching target audiences from many regions and widening awareness nationally."]] },
  { g:"event", img:"mgmp-kediri", title:["MGMP Guru TKJ Kediri","Kediri TKJ Teachers’ Forum (MGMP)"], cat:["Sponsorship","Sponsorship"], yr:["Agustus 2025","August 2025"],
    desc:["Membuka ruang kolaborasi sekolah dan industri yang bisa berkembang menjadi magang siswa, studi industri, atau program CSR pendidikan.","Opening a space for school and industry collaboration that can grow into student internships, industry studies, or education CSR programs."],
    stats:[["80 guru TKJ kota dan kabupaten Kediri","80 TKJ teachers from Kediri city and regency"],["50 customer promo","50 promo customers"]], role:ROLE_ZETTA, tools:[],
-   det:()=>[["Praktik dan studi kasus yang diberikan mendapat tanggapan positif.","The practices and case studies shared received positive feedback."],
+   output:[["Praktik dan studi kasus yang diberikan mendapat tanggapan positif.","The practices and case studies shared received positive feedback."],
             ["Materi dinilai relevan dan memberi gambaran nyata tentang kebutuhan industri jaringan saat ini.","The material was seen as relevant and gave a realistic picture of what the networking industry needs today."]] },
  { g:"campaign", img:"promo-pelanggan", title:["Promo Gezit, Kebut, Gaspol, dan SPP","Gezit, Kebut, Gaspol, and SPP promos"], cat:["Promo","Promo"], yr:["Januari sampai Juli 2024","January to July 2024"],
    desc:["Performa empat promo di Jakarta/KSO, Kediri, Nganjuk, dan Luwuk.","Performance of four promos across Jakarta/KSO, Kediri, Nganjuk, and Luwuk."],
@@ -818,7 +851,7 @@ function applyLang(){
   $("#track").innerHTML = tracks + tracks + tracks + tracks;
   $("#interests").innerHTML = INTERESTS.map(i => `<li>${esc(tx(i))}</li>`).join("");
   renderSocial(); startTyper(); renderTimeline(); renderSkills(); renderMetrics(false); renderFilters(); renderProjects(false); renderSelect();
-  if ($("#pm").open) fillModal(currentIdx);
+  if (inDetail) { renderDetail(); document.title = tx(PROJECTS[projIndex()].title) + " · " + baseTitle; }
   ["Name","Email","Msg"].forEach(n => { if ($("#e"+n).dataset.key) $("#e"+n).textContent = t($("#e"+n).dataset.key); });
   if ($("#status").dataset.on) $("#status").textContent = t("f.ok");
 }
@@ -927,37 +960,86 @@ function renderProjects(anim){
       <div class="thumb"><img src="images/${p.img}.jpg" width="1280" height="720" alt="${esc(tx(p.title))}" loading="lazy"></div>
       <div class="card-body"><div class="meta"><span class="pill">${esc(tx(p.cat))}</span>${yr ? `<span>${esc(yr)}</span>` : ""}</div>
       <h3>${esc(tx(p.title))}</h3><p>${esc(tx(p.desc))}</p>
-      <button type="button" class="more glass" aria-label="${esc(t("proj.detail"))}: ${esc(tx(p.title))}">${esc(t("proj.detail"))}<i>${ARROW}</i></button></div></article>`;
+      <a class="more glass" href="#/project/${encodeURIComponent(slugOf(p))}" aria-label="${esc(t("proj.detail"))}: ${esc(tx(p.title))}">${esc(t("proj.detail"))}<i>${ARROW}</i></a></div></article>`;
   }).join("");
   observeReveal(!anim && ready);
 }
-$("#grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openModal(+c.dataset.pi); });
+$("#grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c && !e.target.closest("a")) location.hash = "#/project/" + encodeURIComponent(slugOf(PROJECTS[+c.dataset.pi])); });
 
-/* ---------- Modal detail proyek ---------- */
-let currentIdx = 0;
-function listBlock(title, arr){ return arr.length ? `<h4>${esc(title)}</h4><ul class="list">${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""; }
-function fillModal(pi){
-  currentIdx = pi;
-  const p = PROJECTS[pi];
-  $("#pmImg").src = `images/${p.img}.jpg`; $("#pmImg").alt = tx(p.title);
-  $("#pmCat").textContent = tx(p.cat); $("#pmYear").textContent = tx(p.yr);
-  $("#pmTitle").textContent = tx(p.title); $("#pmDesc").textContent = tx(p.desc);
-  $("#pmRes").innerHTML = p.stats.length ? `<h4>${esc(t("m.results"))}</h4><ul class="tags">${p.stats.map(s => `<li>${esc(tx(s))}</li>`).join("")}</ul>` : "";
-  $("#pmRole").innerHTML = p.role ? `<h4>${esc(t("m.role"))}</h4><p class="lede">${esc(tx(p.role))}</p>` : "";
-  $("#pmTools").innerHTML = p.tools.length ? `<h4>${esc(t("m.tools"))}</h4><ul class="tags">${p.tools.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : "";
-  const det = p.det(n => nf(n)).map(tx);
-  $("#pmDet").innerHTML = listBlock(t("m.details"), det);
-  const pos = shown.indexOf(pi);
-  $("#pmPrev").disabled = pos <= 0; $("#pmNext").disabled = pos < 0 || pos >= shown.length - 1;
-  $("#pm").scrollTop = 0;
+/* ---------- Halaman detail proyek (satu template untuk semua proyek) ----------
+   Rute: #/project/<slug>. Slug diambil dari field slug, atau dari img kalau slug tidak ada.
+   Field opsional per proyek di PROJECTS (semua boleh dikosongkan):
+     gallery: ["file1.jpg", {src:"file2.jpg", alt:["teks ID","text EN"]}]  (file ada di folder images/)
+     goal:    [["teks ID","text EN"], ...]   latar belakang dan tujuan
+     process: [["teks ID","text EN"], ...]   konsep dan proses pengerjaan
+     output:  [["teks ID","text EN"], ...]   hasil akhir
+   Kalau gallery kosong, otomatis memakai gambar utama (images/<img>.jpg). */
+const slugOf = p => p.slug || p.img;
+const imgsOf = p => (p.gallery && p.gallery.length ? p.gallery : [p.img + ".jpg"]).map(g => typeof g === "string" ? { src: g } : g);
+const baseTitle = document.title;
+let inDetail = false, lastY = 0, lbList = [], lbI = 0;
+function projIndex(){ const m = location.hash.match(/^#\/project\/([^/?#]+)/); return m ? PROJECTS.findIndex(p => slugOf(p) === decodeURIComponent(m[1])) : -1; }
+function pdList(arr){ return arr && arr.length ? `<ul class="list">${arr.map(x => `<li>${esc(tx(x))}</li>`).join("")}</ul>` : ""; }
+function pdSec(key, html){ return html ? `<section class="pd-sec"><h2 class="pd-k">${esc(t(key))}</h2><div class="pd-c">${html}</div></section>` : ""; }
+function pdFig(g, i, p, cls){ const alt = g.alt ? tx(g.alt) : tx(p.title); return `<figure class="${cls}" data-lb="${i}" tabindex="0" role="button" aria-label="${esc(t("d.zoom"))}: ${esc(alt)}"><img src="images/${esc(g.src)}" width="1280" height="720" alt="${esc(alt)}" ${i ? 'loading="lazy"' : ""}></figure>`; }
+function renderDetail(){
+  const pi = projIndex(); if (pi < 0) return;
+  const p = PROJECTS[pi], imgs = imgsOf(p), yr = tx(p.yr);
+  lbList = imgs.map(g => ({ src: g.src, alt: g.alt ? tx(g.alt) : tx(p.title) }));
+  const role = tx(p.role), tools = (p.tools || []).join(", ");
+  const meta = [[t("d.cat"), tx(p.cat)], [t("d.period"), yr], [t("m.role"), role], [t("m.tools"), tools]].filter(m => m[1]);
+  const det = p.det ? p.det(n => nf(n)).map(tx) : [];
+  const out = (p.stats && p.stats.length ? `<ul class="tags">${p.stats.map(s => `<li>${esc(tx(s))}</li>`).join("")}</ul>` : "") + pdList(p.output);
+  const prev = PROJECTS[pi - 1], next = PROJECTS[pi + 1];
+  const pn = x => `href="#/project/${encodeURIComponent(slugOf(x))}"`;
+  $("#pd").innerHTML = `<div class="wrap">
+    <a class="pd-back glass" href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>${esc(t("d.back"))}</span></a>
+    <header class="pd-head"><div class="meta"><span class="pill">${esc(tx(p.cat))}</span>${yr ? `<span>${esc(yr)}</span>` : ""}</div>
+      <h1 class="pd-title">${esc(tx(p.title))}</h1><p class="lede">${esc(tx(p.desc))}</p></header>
+    ${pdFig(imgs[0], 0, p, "pd-hero glass")}
+    <div class="pd-meta">${meta.map(m => `<div class="glass"><b>${esc(m[0])}</b>${esc(m[1])}</div>`).join("")}</div>
+    ${pdSec("d.overview", `<p>${esc(tx(p.desc))}</p>`)}
+    ${pdSec("d.goal", pdList(p.goal))}
+    ${pdSec("d.process", pdList(p.process))}
+    ${pdSec("d.output", out)}
+    ${pdSec("m.details", pdList(det))}
+    ${imgs.length > 1 ? `<div class="pd-gh"><h2 class="pd-k">${esc(t("d.gallery"))}</h2><div class="pd-gal">${imgs.slice(1).map((g, i) => pdFig(g, i + 1, p, "glass")).join("")}</div></div>` : ""}
+    <nav class="pd-pn" aria-label="${esc(t("proj.title"))}">
+      ${prev ? `<a class="glass" ${pn(prev)}><small>← ${esc(t("d.prevp"))}</small><b>${esc(tx(prev.title))}</b></a>` : "<span></span>"}
+      ${next ? `<a class="glass nx" ${pn(next)}><small>${esc(t("d.nextp"))} →</small><b>${esc(tx(next.title))}</b></a>` : ""}
+    </nav></div>`;
 }
-function openModal(pi){ fillModal(pi); if (!$("#pm").open) { $("#pm").showModal(); document.documentElement.classList.add("lock"); } }
-function step(d){ const pos = shown.indexOf(currentIdx) + d; if (shown[pos] !== undefined) fillModal(shown[pos]); }
-$("#pmPrev").addEventListener("click", () => step(-1));
-$("#pmNext").addEventListener("click", () => step(1));
-$("#pmClose").addEventListener("click", () => $("#pm").close());
-$("#pm").addEventListener("click", e => { if (e.target === $("#pm")) $("#pm").close(); });
-$("#pm").addEventListener("close", () => document.documentElement.classList.remove("lock"));
+function replay(el){ el.classList.remove("pg-in"); void el.offsetWidth; el.classList.add("pg-in"); }
+function route(){
+  const pi = projIndex(), main = $("#main"), pd = $("#pd");
+  if (pi >= 0) {
+    if (!inDetail) lastY = scrollY;
+    renderDetail(); main.hidden = true; pd.hidden = false; replay(pd); inDetail = true;
+    document.title = tx(PROJECTS[pi].title) + " · " + baseTitle;
+    scrollTo({ top: 0, behavior: "instant" }); pd.focus({ preventScroll: true });
+  } else if (inDetail) {
+    pd.hidden = true; main.hidden = false; replay(main); inDetail = false; document.title = baseTitle;
+    const h = location.hash, el = h.length > 1 && !h.startsWith("#/") ? document.querySelector(h) : null;
+    if (el && el.id !== "projects") el.scrollIntoView();
+    else if (lastY > 0) scrollTo({ top: lastY, behavior: "instant" });
+    else if (el) el.scrollIntoView();
+  }
+}
+addEventListener("hashchange", route);
+/* ---------- Lightbox ---------- */
+function lbShow(i){ lbI = (i + lbList.length) % lbList.length; const it = lbList[lbI]; $("#lbImg").src = "images/" + it.src; $("#lbImg").alt = it.alt; $("#lbCap").textContent = it.alt + (lbList.length > 1 ? " · " + (lbI + 1) + " / " + lbList.length : ""); $("#lbP").hidden = $("#lbN").hidden = lbList.length < 2; }
+function lbOpen(i){ lbShow(i); if (!$("#lb").open) { $("#lb").showModal(); document.documentElement.classList.add("lock"); } }
+$("#pd").addEventListener("click", e => { const f = e.target.closest("[data-lb]"); if (f) lbOpen(+f.dataset.lb); });
+$("#pd").addEventListener("keydown", e => { const f = e.target.closest("[data-lb]"); if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); lbOpen(+f.dataset.lb); } });
+$("#lbX").addEventListener("click", () => $("#lb").close());
+$("#lbP").addEventListener("click", () => lbShow(lbI - 1));
+$("#lbN").addEventListener("click", () => lbShow(lbI + 1));
+$("#lb").addEventListener("click", e => { if (e.target === $("#lb")) $("#lb").close(); });
+$("#lb").addEventListener("close", () => document.documentElement.classList.remove("lock"));
+$("#lb").addEventListener("keydown", e => { if (e.key === "ArrowLeft") lbShow(lbI - 1); if (e.key === "ArrowRight") lbShow(lbI + 1); });
+let sx = 0;
+$("#lb").addEventListener("touchstart", e => { sx = e.changedTouches[0].clientX; }, { passive: true });
+$("#lb").addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) lbShow(lbI + (d < 0 ? 1 : -1)); }, { passive: true });
 
 /* ---------- Form kontak ---------- */
 function renderSelect(){
@@ -1018,7 +1100,7 @@ function introInit(){const I=$("#intro");if(!I)return;
  Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]).then(()=>setTimeout(()=>{I.classList.add("rdy");$("#iload").classList.add("hide")},700));
  const go=()=>{if(I.classList.contains("go"))return;const S=$("#istar").getBoundingClientRect(),C=$("#icl").getBoundingClientRect(),x=S.left+S.width/2,y=S.top+S.height/2;$("#icl").style.transformOrigin=(x-C.left)+"px "+(y-C.top)+"px";I.style.setProperty("--sx",x+"px");I.style.setProperty("--sy",y+"px");I.classList.add("go");setTimeout(()=>enter(false),1500)};
  $("#istar").onclick=go;$("#iskip").onclick=()=>enter(false);}
-applyTheme(); applyLang(); observeReveal(); ready = true; introInit();
+applyTheme(); applyLang(); observeReveal(); ready = true; route(); introInit();
 </script>
 </body>
 </html>
