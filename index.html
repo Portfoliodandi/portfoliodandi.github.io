@@ -78,9 +78,6 @@ img{display:block;max-width:100%}
 .seg{display:flex;border-radius:999px;padding:.2rem}
 .seg button{background:none;border:0;border-radius:999px;padding:.35rem .75rem;font-weight:600;font-size:.9rem;color:var(--muted);transition:background var(--t),color var(--t)}
 .seg button[aria-pressed=true]{background:var(--lime);color:var(--lime-ink)}
-#theme .sun{display:none}
-[data-theme=light] #theme .sun{display:block}
-[data-theme=light] #theme .moon{display:none}
 .burger{display:none;position:relative}
 .burger span{position:absolute;left:50%;width:1.15rem;height:2px;background:currentColor;border-radius:2px;transform:translateX(-50%);transition:transform var(--t) var(--ease),opacity var(--t)}
 .burger span:nth-child(1){top:35%}.burger span:nth-child(2){top:50%}.burger span:nth-child(3){top:65%}
@@ -434,6 +431,38 @@ body.pre [data-hero]{animation-play-state:paused}
 @media(max-width:820px){.pd-sec{grid-template-columns:1fr}.pd-gal{column-count:2}#pd{padding-top:6.5rem}}
 @media(max-width:520px){.pd-gal{column-count:1}.pd-pn{grid-template-columns:1fr}.pd-pn .nx{grid-column:1;text-align:left}.lb-n{top:auto;bottom:3.6rem;translate:none}}
 @media(prefers-reduced-motion:reduce){.pg-in{animation:none}.lb[open]{animation:none}}
+
+/* ===== tombol tema: switch dengan ikon piksel ===== */
+.sw{--w:5rem;--kw:2.45rem;position:relative;flex:none;width:var(--w);height:2.75rem;padding:0;border:0;border-radius:1.1rem;cursor:pointer;background:#050507;box-shadow:inset 0 2px 6px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12);transition:background .5s var(--ease),box-shadow .5s var(--ease);-webkit-tap-highlight-color:transparent}
+.sw-knob{position:absolute;left:.3rem;top:.3rem;width:var(--kw);height:2.15rem;border-radius:.8rem;display:grid;place-items:center;background:linear-gradient(150deg,#34363f,#191a20);border:1px solid rgba(255,255,255,.16);box-shadow:-3px 4px 12px -1px rgba(124,112,255,.85),inset 1px 1px 0 rgba(255,255,255,.12);transition:transform .6s cubic-bezier(.3,1.35,.45,1),background .5s,box-shadow .5s,border-color .5s}
+.sw-knob::after{content:"";position:absolute;inset:-4px;border-radius:1.05rem;border:2px solid transparent;border-left-color:#9a92ff;border-bottom-color:#9a92ff;filter:drop-shadow(0 0 5px #7c70ff);pointer-events:none;transition:border-color .5s,filter .5s}
+.sw-ico{position:relative;width:30px;height:30px}
+.sw-ico i{position:absolute;width:1.5px;height:1.5px}
+.sw:hover .sw-knob{filter:brightness(1.12)}
+.sw:active .sw-knob{transform:scale(.94)}
+[data-theme=light] .sw{background:#e3e3e0;box-shadow:inset 0 2px 6px rgba(0,0,0,.2),0 0 0 1px rgba(0,0,0,.1)}
+[data-theme=light] #theme .sw-knob{transform:translateX(calc(var(--w) - .6rem - var(--kw)))}
+[data-theme=light] #theme .sw-knob{background:linear-gradient(90deg,transparent 52%,rgba(255,176,46,.95)),linear-gradient(150deg,#fff,#dcdcdc);border-color:rgba(255,255,255,.9);box-shadow:4px 3px 14px -1px rgba(255,170,40,.8),inset 1px 1px 0 #fff}
+[data-theme=light] .sw-knob::after{border-left-color:transparent;border-bottom-color:#ffb43a;border-right-color:#ffb43a;filter:drop-shadow(0 0 5px #ffa726)}
+[data-theme=light] #theme:active .sw-knob{transform:translateX(calc(var(--w) - .6rem - var(--kw))) scale(.94)}
+html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .6s ease,color .6s ease,border-color .6s ease,box-shadow .6s ease,fill .6s ease,stroke .6s ease!important}
+html.theme-anim .sw-knob{transition:transform .6s cubic-bezier(.3,1.35,.45,1),background .5s,box-shadow .5s,border-color .5s!important}
+html.theme-anim .sw-knob::after{transition:border-color .5s,filter .5s!important}
+@media(max-width:480px){.sw{--w:4.3rem;--kw:2.1rem}}
+@media(prefers-reduced-motion:reduce){.sw,.sw-knob,.sw-knob::after{transition:none}}
+
+/* tombol bahasa: gaya sama dengan tombol tema */
+.sw-lbl{position:absolute;top:50%;translate:0 -50%;font:700 .78rem/1 var(--body);letter-spacing:.05em;color:var(--muted);transition:color .5s}
+.sw-lbl.l{left:.8rem}.sw-lbl.r{right:.8rem}
+.lsw{--swc:#f4f5f8}
+[data-theme=light] .lsw{--swc:#2a2a2a}
+.lsw[data-v=en] .sw-knob{transform:translateX(calc(var(--w) - .6rem - var(--kw)));box-shadow:3px 4px 12px -1px rgba(124,112,255,.85),inset 1px 1px 0 rgba(255,255,255,.12)}
+.lsw[data-v=en]:active .sw-knob{transform:translateX(calc(var(--w) - .6rem - var(--kw))) scale(.94)}
+.lsw[data-v=en] .sw-knob::after{border-left-color:transparent;border-right-color:#9a92ff}
+[data-theme=light] .lsw .sw-knob{background:linear-gradient(270deg,transparent 52%,rgba(255,176,46,.95)),linear-gradient(150deg,#fff,#dcdcdc);border-color:rgba(255,255,255,.9);box-shadow:-4px 3px 14px -1px rgba(255,170,40,.8),inset 1px 1px 0 #fff}
+[data-theme=light] .lsw .sw-knob::after{border-left-color:#ffb43a;border-right-color:transparent;border-bottom-color:#ffb43a;filter:drop-shadow(0 0 5px #ffa726)}
+[data-theme=light] .lsw[data-v=en] .sw-knob{background:linear-gradient(90deg,transparent 52%,rgba(255,176,46,.95)),linear-gradient(150deg,#fff,#dcdcdc);box-shadow:4px 3px 14px -1px rgba(255,170,40,.8),inset 1px 1px 0 #fff}
+[data-theme=light] .lsw[data-v=en] .sw-knob::after{border-left-color:transparent;border-right-color:#ffb43a}
 </style>
 </head>
 <body class="pre">
@@ -470,14 +499,8 @@ body.pre [data-hero]{animation-play-state:paused}
       <li><a href="#contact" data-i18n="nav.contact"></a></li>
     </ul>
     <div class="tools">
-      <div class="seg glass" role="group" aria-label="Bahasa / Language">
-        <button type="button" data-lang="id" aria-pressed="true">ID</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      </div>
-      <button type="button" id="theme" class="icon-btn glass" data-i18n-label="theme.toggle">
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
+      <button type="button" id="langSw" class="sw lsw" data-v="id"><span class="sw-lbl l" aria-hidden="true">ID</span><span class="sw-lbl r" aria-hidden="true">EN</span><span class="sw-knob"><span class="sw-ico" aria-hidden="true"></span></span></button>
+      <button type="button" id="theme" class="sw" data-i18n-label="theme.toggle"><span class="sw-knob"><span class="sw-ico" aria-hidden="true"></span></span></button>
       <button type="button" id="menuBtn" class="icon-btn glass burger" aria-expanded="false" aria-controls="menu" data-i18n-label="menu.open"><span></span><span></span><span></span></button>
     </div>
   </nav>
@@ -818,19 +841,60 @@ const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const waUrl = () => `https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(lang === "id" ? "Halo Dandi, saya melihat portfolio Anda dan ingin berdiskusi." : "Hi Dandi, I saw your portfolio and would like to talk.")}`;
 
 /* ---------- Tema ---------- */
-function applyTheme(){
-  document.documentElement.dataset.theme = theme;
+/* Ikon piksel: bulan di mode gelap, matahari di mode terang. Saat ganti tema, piksel lama berhamburan lalu piksel baru menyusun diri. */
+const SW_COL = { m:"#f4f5f8", t:"#c5c9f7", s:"#2a2a2a", S:"#5a5a5a", r:"#3b3b3b", l:"var(--swc)" }, SW_STEP = 2;
+function swPixels(kind){
+  const o = [];
+  if (kind === "dark") {
+    for (let y = 0; y < 15; y++) for (let x = 0; x < 15; x++) { const a = Math.hypot(x + .5 - 6.5, y + .5 - 8) < 5.6, b = Math.hypot(x + .5 - 9, y + .5 - 6) < 4.8; if (a && !b) o.push({ x, y, c: "m" }); }
+    [[11,2],[10,3],[11,3],[12,3],[11,4],[13,7],[8,1]].forEach(([x, y]) => o.push({ x, y, c: "t" }));
+  } else {
+    for (let y = 5; y <= 9; y++) for (let x = 5; x <= 9; x++) o.push({ x, y, c: (x + y) % 2 ? "S" : "s" });
+    [[7,1],[7,2],[7,12],[7,13],[1,7],[2,7],[12,7],[13,7],[3,3],[11,3],[3,11],[11,11]].forEach(([x, y]) => o.push({ x, y, c: "r" }));
+  }
+  return o;
+}
+function pixDraw(box, pixels, animate){
+  if (!box) return;
+  const go = animate && !matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const old = [...box.children], ang = () => Math.random() * Math.PI * 2, jump = d => { const a = ang(); return `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(.5)`; };
+  if (!go) old.forEach(n => n.remove());
+  else old.forEach(n => { n.style.setProperty("transition", `transform .5s cubic-bezier(.2,.7,.3,1) ${Math.random() * 90 | 0}ms,opacity .45s ease ${Math.random() * 90 | 0}ms`, "important"); n.style.transform = jump(10 + Math.random() * 16); n.style.opacity = 0; setTimeout(() => n.remove(), 750); });
+  const fresh = pixels.map(p => { const i = document.createElement("i"); i.style.left = p.x * SW_STEP + "px"; i.style.top = p.y * SW_STEP + "px"; i.style.background = SW_COL[p.c]; if (go) { i.style.transform = jump(12 + Math.random() * 16); i.style.opacity = 0; } box.appendChild(i); return i; });
+  if (go) requestAnimationFrame(() => requestAnimationFrame(() => fresh.forEach(i => { i.style.setProperty("transition", `transform .55s cubic-bezier(.2,.8,.25,1) ${200 + Math.random() * 260 | 0}ms,opacity .4s ease ${200 + Math.random() * 260 | 0}ms`, "important"); i.style.transform = "none"; i.style.opacity = 1; })));
+}
+const swDraw = (kind, animate) => pixDraw(document.querySelector("#theme .sw-ico"), swPixels(kind), animate);
+/* Huruf piksel 5x7 untuk tombol bahasa */
+const GLYPH = { I: ["XXXXX","..X..","..X..","..X..","..X..","..X..","XXXXX"], D: ["XXXX.","X...X","X...X","X...X","X...X","X...X","XXXX."], E: ["XXXXX","X....","X....","XXXX.","X....","X....","XXXXX"], N: ["X...X","XX..X","X.X.X","X..XX","X...X","X...X","X...X"] };
+function wordPixels(word){
+  const o = []; let cx = 2;
+  [...word].forEach(ch => { GLYPH[ch].forEach((row, y) => [...row].forEach((v, x) => { if (v === "X") o.push({ x: cx + x, y: 4 + y, c: "l" }); })); cx += 6; });
+  return o;
+}
+let langAnim = false;
+function langSwSync(animate){
+  const b = document.querySelector("#langSw"); if (!b) return;
+  b.dataset.v = lang;
+  b.setAttribute("aria-label", lang === "id" ? "Bahasa: Indonesia. Ganti ke English" : "Language: English. Switch to Indonesian");
+  pixDraw(b.querySelector(".sw-ico"), wordPixels(lang === "id" ? "ID" : "EN"), animate);
+}
+let themeTimer;
+function applyTheme(animate){
+  const root = document.documentElement;
+  if (animate === true && !matchMedia("(prefers-reduced-motion:reduce)").matches) { root.classList.add("theme-anim"); clearTimeout(themeTimer); themeTimer = setTimeout(() => root.classList.remove("theme-anim"), 800); }
+  swDraw(theme, animate === true);
+  root.dataset.theme = theme;
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = theme === "dark" ? "#090A09" : "#F5F6F1";
   $("#theme").setAttribute("aria-pressed", theme === "light");
 }
-$("#theme").addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; LS.set("dandi-theme", theme); applyTheme(); });
+$("#theme").addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; LS.set("dandi-theme", theme); applyTheme(true); });
 
 /* ---------- Bahasa ---------- */
 function applyLang(){
   document.documentElement.lang = lang;
   $$("[data-i18n]").forEach(e => e.textContent = t(e.dataset.i18n));
   $$("[data-i18n-label]").forEach(e => e.setAttribute("aria-label", t(e.dataset.i18nLabel)));
-  $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  langSwSync(langAnim); langAnim = false;
   $("#menuBtn").setAttribute("aria-label", t($("#menuBtn").getAttribute("aria-expanded") === "true" ? "menu.close" : "menu.open"));
   document.title = "Muhammad Dandi · Marketing Communication Manager";
   $("#copy").textContent = "© " + new Date().getFullYear() + " Muhammad Dandi.";
@@ -843,7 +907,7 @@ function applyLang(){
   ["Name","Email","Msg"].forEach(n => { if ($("#e"+n).dataset.key) $("#e"+n).textContent = t($("#e"+n).dataset.key); });
   if ($("#status").dataset.on) $("#status").textContent = t("f.ok");
 }
-$$("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; LS.set("dandi-lang", lang); applyLang(); }));
+$("#langSw").addEventListener("click", () => { lang = lang === "id" ? "en" : "id"; LS.set("dandi-lang", lang); langAnim = true; applyLang(); });
 
 /* ---------- Sosial dan kontak ---------- */
 const ICONS = {
