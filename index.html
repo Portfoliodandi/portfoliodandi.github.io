@@ -434,8 +434,8 @@ body.pre [data-hero]{animation-play-state:paused}
 
 /* ===== tombol tema: switch dengan ikon piksel ===== */
 .sw{--w:5rem;--kw:2.45rem;position:relative;flex:none;width:var(--w);height:2.75rem;padding:0;border:0;border-radius:1.1rem;cursor:pointer;background:#050507;box-shadow:inset 0 2px 6px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12);transition:background .5s var(--ease),box-shadow .5s var(--ease);-webkit-tap-highlight-color:transparent}
-.sw-knob{position:absolute;left:.3rem;top:.3rem;width:var(--kw);height:2.15rem;border-radius:.8rem;display:grid;place-items:center;background:linear-gradient(150deg,#34363f,#191a20);border:1px solid rgba(255,255,255,.16);box-shadow:-3px 4px 12px -1px rgba(124,112,255,.85),inset 1px 1px 0 rgba(255,255,255,.12);transition:transform .6s cubic-bezier(.3,1.35,.45,1),background .5s,box-shadow .5s,border-color .5s}
-.sw-knob::after{content:"";position:absolute;inset:-4px;border-radius:1.05rem;border:2px solid transparent;border-left-color:#9a92ff;border-bottom-color:#9a92ff;filter:drop-shadow(0 0 5px #7c70ff);pointer-events:none;transition:border-color .5s,filter .5s}
+.sw-knob{position:absolute;left:.3rem;top:.3rem;width:var(--kw);height:2.15rem;border-radius:.8rem;display:grid;place-items:center;background:linear-gradient(150deg,#34363f,#191a20);border:1px solid rgba(255,255,255,.16);box-shadow:-3px 4px 12px -1px rgba(200,255,46,.55),inset 1px 1px 0 rgba(255,255,255,.12);transition:transform .6s cubic-bezier(.3,1.35,.45,1),background .5s,box-shadow .5s,border-color .5s}
+.sw-knob::after{content:"";position:absolute;inset:-4px;border-radius:1.05rem;border:2px solid transparent;border-left-color:#c8ff2e;border-bottom-color:#c8ff2e;filter:drop-shadow(0 0 5px #c8ff2e);pointer-events:none;transition:border-color .5s,filter .5s}
 .sw-ico{position:relative;width:30px;height:30px}
 .sw-ico i{position:absolute;width:1.5px;height:1.5px}
 .sw:hover .sw-knob{filter:brightness(1.12)}
@@ -456,9 +456,9 @@ html.theme-anim .sw-knob::after{transition:border-color .5s,filter .5s!important
 .sw-lbl.l{left:.8rem}.sw-lbl.r{right:.8rem}
 .lsw{--swc:#f4f5f8}
 [data-theme=light] .lsw{--swc:#2a2a2a}
-.lsw[data-v=en] .sw-knob{transform:translateX(calc(var(--w) - .6rem - var(--kw)));box-shadow:3px 4px 12px -1px rgba(124,112,255,.85),inset 1px 1px 0 rgba(255,255,255,.12)}
+.lsw[data-v=en] .sw-knob{transform:translateX(calc(var(--w) - .6rem - var(--kw)));box-shadow:3px 4px 12px -1px rgba(200,255,46,.55),inset 1px 1px 0 rgba(255,255,255,.12)}
 .lsw[data-v=en]:active .sw-knob{transform:translateX(calc(var(--w) - .6rem - var(--kw))) scale(.94)}
-.lsw[data-v=en] .sw-knob::after{border-left-color:transparent;border-right-color:#9a92ff}
+.lsw[data-v=en] .sw-knob::after{border-left-color:transparent;border-right-color:#c8ff2e}
 [data-theme=light] .lsw .sw-knob{background:linear-gradient(270deg,transparent 52%,rgba(255,176,46,.95)),linear-gradient(150deg,#fff,#dcdcdc);border-color:rgba(255,255,255,.9);box-shadow:-4px 3px 14px -1px rgba(255,170,40,.8),inset 1px 1px 0 #fff}
 [data-theme=light] .lsw .sw-knob::after{border-left-color:#ffb43a;border-right-color:transparent;border-bottom-color:#ffb43a;filter:drop-shadow(0 0 5px #ffa726)}
 [data-theme=light] .lsw[data-v=en] .sw-knob{background:linear-gradient(90deg,transparent 52%,rgba(255,176,46,.95)),linear-gradient(150deg,#fff,#dcdcdc);box-shadow:4px 3px 14px -1px rgba(255,170,40,.8),inset 1px 1px 0 #fff}
@@ -650,7 +650,7 @@ id:{
  "hero.hi":"Halo, saya","hero.desc":"Saya membantu brand dan bisnis meningkatkan brand awareness dan engagement lewat strategi komunikasi yang kreatif dan terukur.",
  "hero.cv":"Unduh CV","hero.scroll":"Turun ke proyek",
  
- "about.badge":"tahun merancang komunikasi terpadu","about.title":"Tentang Saya",
+ "about.badge":"tahun merancang komunikasi terpadu","about.title":"Kreatif dalam ide, terukur dalam hasil.",
  "about.p1":"Saya profesional marketing communication dengan pengalaman lebih dari lima tahun merancang dan menjalankan strategi pemasaran terpadu.",
  "about.p2":"Saya mengelola berbagai kanal komunikasi, mulai dari digital marketing, sosial media, desain, public relations, sampai iklan, untuk menaikkan brand awareness dan engagement lewat kampanye yang kreatif dan terukur.",
  "about.quote":"Mari ubah ide-ide brilian menjadi kampanye yang berhasil.","about.interests":"Minat profesional",
@@ -842,7 +842,7 @@ const waUrl = () => `https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(lang 
 
 /* ---------- Tema ---------- */
 /* Ikon piksel: bulan di mode gelap, matahari di mode terang. Saat ganti tema, piksel lama berhamburan lalu piksel baru menyusun diri. */
-const SW_COL = { m:"#f4f5f8", t:"#c5c9f7", s:"#2a2a2a", S:"#5a5a5a", r:"#3b3b3b", l:"var(--swc)" }, SW_STEP = 2;
+const SW_COL = { m:"#f4f5f8", t:"#e9ffa6", s:"#2a2a2a", S:"#5a5a5a", r:"#3b3b3b", l:"var(--swc)" }, SW_STEP = 2;
 function swPixels(kind){
   const o = [];
   if (kind === "dark") {
