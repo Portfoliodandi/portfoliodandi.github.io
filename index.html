@@ -713,6 +713,27 @@ html.theme-anim .sw-knob::after{transition:border-color .5s,filter .5s!important
   .sk-panel{animation:none;background:linear-gradient(135deg,rgba(200,255,46,.5),var(--line) 60%)}
   .sk-fade{animation:none}
 }
+/* 1. Kasih napas lebih lega saat lompat ke #projects / section lain */
+html{scroll-padding-top:7.2rem}
+.filters{margin-bottom:2.4rem}
+
+/* 2. Bikin gambar di dalam kartu 3D carousel pas & nggak kepotong */
+.pv-img{
+  display:grid;
+  place-items:center;
+  padding:8px;
+  background:var(--bg2);
+}
+.pv-img img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:12px;
+}
+
+/* 3. Cegah teks subteks/judul mepet & tumpang tindih di dalam kartu */
+.pv-sub{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pv-card[data-pos="0"]{min-height:455px}
 </style>
 </head>
 <body>
@@ -1053,10 +1074,16 @@ const PROJECTS = [
       ["Branding lewat event game online karena game online membutuhkan jaringan internet yang cepat.","Branding through an online game event, since online games need a fast internet connection."]
     ],
     gallery:[
-      {src:"zetta-championship-1.jpg", alt:["Panggung utama Zetta Championship","Zetta Championship main stage"]},
-      {src:"zetta-championship-2.jpg", alt:["Peserta bertanding","Participants competing"]},
-      {src:"zetta-championship-3.jpg", alt:["Penonton menyaksikan turnamen","Spectators watching the tournament"]},
-      {src:"zetta-championship-4.jpg", alt:["Booth Zetta","Zetta booth"]}
+      {src:"zetta-championship-1.jpg", alt:["Dokumentasi Zetta Championship 1","Zetta Championship documentation 1"]},
+      {src:"zetta-championship-2.jpg", alt:["Dokumentasi Zetta Championship 2","Zetta Championship documentation 2"]},
+      {src:"zetta-championship-3.jpg", alt:["Dokumentasi Zetta Championship 3","Zetta Championship documentation 3"]},
+      {src:"zetta-championship-4.jpg", alt:["Dokumentasi Zetta Championship 4","Zetta Championship documentation 4"]},
+      {src:"zetta-championship-5.jpg", alt:["Dokumentasi Zetta Championship 5","Zetta Championship documentation 5"]},
+      {src:"zetta-championship-6.jpg", alt:["Dokumentasi Zetta Championship 6","Zetta Championship documentation 6"]},
+      {src:"zetta-championship-7.jpg", alt:["Dokumentasi Zetta Championship 7","Zetta Championship documentation 7"]},
+      {src:"zetta-championship-8.jpg", alt:["Dokumentasi Zetta Championship 8","Zetta Championship documentation 8"]},
+      {src:"zetta-championship-9.jpg", alt:["Dokumentasi Zetta Championship 9","Zetta Championship documentation 9"]},
+      {src:"zetta-championship-10.jpg", alt:["Dokumentasi Zetta Championship 10","Zetta Championship documentation 10"]},
     ] },
   { g:"campaign", img:"campaign-digital", title:["Rangkaian campaign digital","Digital campaign series"], cat:["Digital campaign","Digital campaign"], yr:["Agustus 2024 – Desember 2025","August 2024 – December 2025"],
     desc:["Tujuh campaign sosial media, dari #NeverSurrender sampai Hemat Tetap Sat Set, dioptimalkan lewat konten series Zeries.","Seven social media campaigns, from #NeverSurrender to Hemat Tetap Sat Set, optimized with the Zeries content series."],
@@ -1096,6 +1123,39 @@ const PROJECTS = [
       {src:"mgmp-kediri-1.jpg", alt:["Sesi materi MGMP","MGMP material session"]},
       {src:"mgmp-kediri-2.jpg", alt:["Guru TKJ peserta forum","TKJ teachers at the forum"]}
     ] },
+    { g:"event", img:"elevation-night", title:["Elevation Night","Elevation Night"], cat:["Event Award","Awards event"], yr:["",""],
+    desc:["Malam apresiasi dan penghargaan dengan konsep visual Harmoni Malam Nusantara.","Appreciation and awards night built around the Harmoni Malam Nusantara visual concept."],
+    stats:[], role:ROLE_ZETTA, tools:[], det:()=>[],
+    gallery:[
+      {src:"elevation-night-1.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
+      {src:"elevation-night-2.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
+      {src:"elevation-night-3.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
+      {src:"elevation-night-4.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
+      {src:"elevation-night-5.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
+      {src:"elevation-night-6.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
+      {src:"elevation-night-7.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
+      {src:"elevation-night-8.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
+      {src:"elevation-night-9.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
+    ] },
+
+  { g:"event", img:"semarak-langit-dewa-19", title:["Semarak Langit Dewa 19","Semarak Langit Dewa 19"], cat:["Sponsorship","Sponsorship"], yr:["",""],
+    desc:["Aktivasi sponsorship dan brand presence Zetta pada konser Semarak Langit Dewa 19.","Sponsorship activation and Zetta brand presence at the Semarak Langit Dewa 19 concert."],
+    stats:[], role:ROLE_ZETTA, tools:[], det:()=>[],
+    gallery:[
+      {src:"semarak-langit-dewa-1.jpg", alt:["Dokumentasi Semarak Langit Dewa 19","Semarak Langit Dewa 19 documentation"]},
+      {src:"semarak-langit-dewa-2.jpg", alt:["Dokumentasi Semarak Langit Dewa 19","Semarak Langit Dewa 19 documentation"]},
+      {src:"semarak-langit-dewa-3.jpg", alt:["Dokumentasi Semarak Langit Dewa 19","Semarak Langit Dewa 19 documentation"]},
+      {src:"semarak-langit-dewa-4.jpg", alt:["Dokumentasi Semarak Langit Dewa 19","Semarak Langit Dewa 19 documentation"]},
+      {src:"semarak-langit-dewa-5.jpg", alt:["Dokumentasi Semarak Langit Dewa 19","Semarak Langit Dewa 19 documentation"]},
+    ] },
+  { g:"event", img:"boomfest-kediri", title:["Boomfest Kediri","Boomfest Kediri"], cat:["Sponsorship","Sponsorship"], yr:["",""],
+    desc:["Aktivasi sponsorship dan booth promosi Zetta di ajang Boomfest Kediri.","Sponsorship activation and Zetta promotional booth at Boomfest Kediri."],
+    stats:[], role:ROLE_ZETTA, tools:[], det:()=>[],
+    gallery:[
+      {src:"boomfest-kediri-1.jpg", alt:["Dokumentasi Boomfest Kediri","Boomfest Kediri documentation"]},
+      {src:"boomfest-kediri-2.jpg", alt:["Dokumentasi Boomfest Kediri","Boomfest Kediri documentation"]},
+    ] },
+
   { g:"campaign", img:"promo-pelanggan", title:["Promo Gezit, Kebut, Gaspol, dan SPP","Gezit, Kebut, Gaspol, and SPP promos"], cat:["Promo","Promo"], yr:["Januari – Juli 2024","January – July 2024"],
     desc:["Performa empat promo di Jakarta/KSO, Kediri, Nganjuk, dan Luwuk dengan total 1.666 pelanggan.","Performance of four promos across Jakarta/KSO, Kediri, Nganjuk, and Luwuk reaching 1,666 total customers."],
     stats:[["Total 1.666 pelanggan","1,666 total customers"],["Gaspol 1.102 pelanggan","Gaspol 1,102 customers"],["Kebut 379 pelanggan","Kebut 379 customers"],["Gezit 144 pelanggan","Gezit 144 customers"],["SPP 41 pelanggan","SPP 41 customers"]], role:ROLE_ZETTA, tools:[],
@@ -1211,34 +1271,58 @@ const PROJECTS = [
   { g:"design", img:"coffeework", title:"Coffee Work", cat:["Konten sosial media","Social media content"], yr:["",""],
     desc:["Desain konten Instagram @coffeework.id.","Instagram content design for @coffeework.id."], stats:[], role:"", tools:[], det:()=>[],
     gallery:[
-      {src:"coffeework-1.jpg", alt:["Konten feed Coffee Work","Coffee Work feed content"]},
-      {src:"coffeework-2.jpg", alt:["Konten carousel Coffee Work","Coffee Work carousel content"]},
-      {src:"coffeework-3.jpg", alt:["Konten story Coffee Work","Coffee Work story content"]},
-      {src:"coffeework-4.jpg", alt:["Konten promo Coffee Work","Coffee Work promo content"]}
+      {src:"coffeework-1.jpg", alt:["Konten feed 1","Feed content 1"]},
+      {src:"coffeework-2.jpg", alt:["Konten feed 2","Feed content 2"]},
+      {src:"coffeework-3.jpg", alt:["Konten feed 3","Feed content 3"]},
+      {src:"coffeework-4.jpg", alt:["Konten feed 4","Feed content 4"]},
+      {src:"coffeework-5.jpg", alt:["Konten feed 5","Feed content 5"]},
+      {src:"coffeework-6.jpg", alt:["Konten feed 6","Feed content 6"]},
+      {src:"coffeework-7.jpg", alt:["Konten feed 7","Feed content 7"]},
+      {src:"coffeework-8.jpg", alt:["Konten feed 8","Feed content 8"]},
+      {src:"coffeework-9.jpg", alt:["Konten feed 9","Feed content 9"]},
+      {src:"coffeework-10.jpg", alt:["Konten feed 10","Feed content 10"]}
     ] },
   { g:"design", img:"cv-apik", title:"CV Apik", cat:["Konten sosial media","Social media content"], yr:["",""],
     desc:["Desain konten tips karier dan CV untuk @cv.apik.","Career and CV tips content design for @cv.apik."], stats:[], role:"", tools:[], det:()=>[],
     gallery:[
-      {src:"cv-apik-1.jpg", alt:["Tips CV","CV tips"]},
-      {src:"cv-apik-2.jpg", alt:["Tips karier","Career tips"]},
-      {src:"cv-apik-3.jpg", alt:["Konten carousel CV Apik","CV Apik carousel content"]},
-      {src:"cv-apik-4.jpg", alt:["Konten feed CV Apik","CV Apik feed content"]}
+      {src:"cv-apik-1.jpg", alt:["Konten feed 1","Feed content 1"]},
+      {src:"cv-apik-2.jpg", alt:["Konten feed 2","Feed content 2"]},
+      {src:"cv-apik-3.jpg", alt:["Konten feed 3","Feed content 3"]},
+      {src:"cv-apik-4.jpg", alt:["Konten feed 4","Feed content 4"]},
+      {src:"cv-apik-5.jpg", alt:["Konten feed 5","Feed content 5"]},
+      {src:"cv-apik-6.jpg", alt:["Konten feed 6","Feed content 6"]},
     ] },
   { g:"design", img:"mbah-mo", title:"Ayam Panggang Mbah Mo", cat:["Konten sosial media","Social media content"], yr:["",""],
     desc:["Desain konten Instagram bertema Ramadan dan menu andalan untuk @ayampanggangmbahmo.","Instagram content design themed around Ramadan and signature dishes for @ayampanggangmbahmo."], stats:[], role:"", tools:[], det:()=>[],
     gallery:[
-      {src:"mbah-mo-1.jpg", alt:["Konten tema Ramadan","Ramadan-themed content"]},
-      {src:"mbah-mo-2.jpg", alt:["Menu andalan","Signature dish"]},
-      {src:"mbah-mo-3.jpg", alt:["Konten promo","Promo content"]},
-      {src:"mbah-mo-4.jpg", alt:["Konten feed Mbah Mo","Mbah Mo feed content"]}
+      {src:"mbah-mo-1.jpg", alt:["Konten feed 1","Feed content 1"]},
+      {src:"mbah-mo-2.jpg", alt:["Konten feed 2","Feed content 2"]},
+      {src:"mbah-mo-3.jpg", alt:["Konten feed 3","Feed content 3"]},
+      {src:"mbah-mo-4.jpg", alt:["Konten feed 4","Feed content 4"]},
+      {src:"mbah-mo-5.jpg", alt:["Konten feed 5","Feed content 5"]},
+      {src:"mbah-mo-6.jpg", alt:["Konten feed 6","Feed content 6"]},
+      {src:"mbah-mo-7.jpg", alt:["Konten feed 7","Feed content 7"]},
+      {src:"mbah-mo-8.jpg", alt:["Konten feed 8","Feed content 8"]},
+      {src:"mbah-mo-9.jpg", alt:["Konten feed 9","Feed content 9"]},
+      {src:"mbah-mo-10.jpg", alt:["Konten feed 10","Feed content 10"]},
     ] },
   { g:"design", img:"skalanet", title:"Skala Net", cat:["Konten sosial media","Social media content"], yr:["",""],
     desc:["Desain konten Instagram untuk penyedia layanan internet, brand MAC-CLEAR, di @skalanetid.","Instagram content design for the internet service provider, MAC-CLEAR brand, on @skalanetid."], stats:[], role:"", tools:[], det:()=>[],
     gallery:[
-      {src:"skalanet-1.jpg", alt:["Konten feed Skala Net","Skala Net feed content"]},
-      {src:"skalanet-2.jpg", alt:["Konten promo Skala Net","Skala Net promo content"]},
-      {src:"skalanet-3.jpg", alt:["Konten carousel Skala Net","Skala Net carousel content"]},
-      {src:"skalanet-4.jpg", alt:["Konten story Skala Net","Skala Net story content"]}
+      {src:"skalanet-1.jpg", alt:["Konten feed 1","Feed content 1"]},
+      {src:"skalanet-2.jpg", alt:["Konten promo 1","Promo content 1"]},
+      {src:"skalanet-3.jpg", alt:["Konten carousel 1","Carousel content 1"]},
+      {src:"skalanet-4.jpg", alt:["Konten story 1","Story content 1"]},
+      {src:"skalanet-5.jpg", alt:["Konten feed 2","Feed content 2"]},
+      {src:"skalanet-6.jpg", alt:["Konten promo 2","Promo content 2"]},
+      {src:"skalanet-7.jpg", alt:["Konten carousel 2","Carousel content 2"]},
+      {src:"skalanet-8.jpg", alt:["Konten story 2","Story content 2"]},
+      {src:"skalanet-9.jpg", alt:["Konten feed 3","Feed content 3"]},
+      {src:"skalanet-10.jpg", alt:["Konten promo 3","Promo content 3"]},
+      {src:"skalanet-11.jpg", alt:["Konten carousel 3","Carousel content 3"]},
+      {src:"skalanet-12.jpg", alt:["Konten story 3","Story content 3"]},
+      {src:"skalanet-13.jpg", alt:["Konten carousel 4","Carousel content 4"]},
+      {src:"skalanet-14.jpg", alt:["Konten story 4","Story content 4"]},
     ] },
   { g:"ads", img:"seo", title:["Optimasi SEO","SEO optimization"], cat:["SEO","SEO"], yr:["",""],
     desc:["Artikel brand berhasil berada di halaman 1 Google untuk bimbelcpns.com, brilliantacademy.id, dan akses-stan.com.","Brand articles reached page 1 of Google for bimbelcpns.com, brilliantacademy.id, and akses-stan.com."],
