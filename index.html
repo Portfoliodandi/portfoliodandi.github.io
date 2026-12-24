@@ -25,6 +25,7 @@
 (function(){try{var t=localStorage.getItem("dandi-theme");if(t==="light")document.documentElement.dataset.theme="light";var l=localStorage.getItem("dandi-lang");if(l==="en")document.documentElement.lang="en"}catch(e){}document.documentElement.classList.add("js")})();
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Muhammad Dandi","jobTitle":"Marketing Communication Manager","email":"mailto:muhammaddandinugroho19@gmail.com","sameAs":["https://www.linkedin.com/in/muhammad-dandi-nugroho-32012a2","https://instagram.com/mhmd_dandingrh"]}</script>
+
 <style>
 :root{
   --bg:#090A09; --bg2:#0F110F; --surface:#151815; --glass:rgba(255,255,255,.06); --glass-hi:rgba(255,255,255,.11);
@@ -713,27 +714,292 @@ html.theme-anim .sw-knob::after{transition:border-color .5s,filter .5s!important
   .sk-panel{animation:none;background:linear-gradient(135deg,rgba(200,255,46,.5),var(--line) 60%)}
   .sk-fade{animation:none}
 }
-/* 1. Kasih napas lebih lega saat lompat ke #projects / section lain */
+
+/* Perapian scroll anchor & banner kartu 3D */
 html{scroll-padding-top:7.2rem}
 .filters{margin-bottom:2.4rem}
-
-/* 2. Bikin gambar di dalam kartu 3D carousel pas & nggak kepotong */
-.pv-img{
-  display:grid;
-  place-items:center;
-  padding:8px;
-  background:var(--bg2);
-}
-.pv-img img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  border-radius:12px;
-}
-
-/* 3. Cegah teks subteks/judul mepet & tumpang tindih di dalam kartu */
+.pv-img{display:grid;place-items:center;padding:8px;background:var(--bg2)}
+.pv-img img{width:100%;height:100%;object-fit:contain;border-radius:12px}
 .pv-sub{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pv-card[data-pos="0"]{min-height:455px}
+
+
+/* ===== Redesign Hero Banner & About Me (Clean & Fully Responsive) ===== */
+main,section{overflow-x:clip}
+#skills{overflow-x:clip}
+
+/* Perapian 3D Carousel di mobile agar tidak tabrakan dengan tombol navigasi */
+@media (max-width:620px){
+  .pv-card[data-pos="0"]{min-height:0}
+  .pv-stage{height:clamp(410px,115vw,475px)}
+}
+
+/* ----- BAGIAN 1: HERO BANNER ----- */
+.hr-hero{padding:7.6rem 0 0;position:relative;overflow:clip}
+.hr-bg-wm{
+  position:absolute;left:50%;top:50%;translate:-50% -58%;z-index:0;
+  font:800 clamp(3.4rem,16.5vw,15.5rem)/.82 var(--display);letter-spacing:.03em;
+  color:var(--ink);opacity:.05;white-space:nowrap;pointer-events:none;user-select:none;
+}
+[data-theme=light] .hr-bg-wm{opacity:.055}
+
+.hr-hero-grid{
+  position:relative;z-index:2;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  gap:2.2rem;align-items:end;
+  min-height:min(82vh,670px);
+}
+.hr-hero-copy{padding-bottom:2.6rem;min-width:0}
+.hr-pills{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-bottom:1.1rem}
+.hr-pills .avail{margin-bottom:0;font-size:.82rem;padding:.34rem .88rem}
+.hr-pill-lime{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.34rem .9rem;border-radius:999px;
+  font-size:.82rem;font-weight:600;color:var(--lime-text);
+  background:rgba(200,255,46,.1);border:1px solid rgba(200,255,46,.32);
+}
+.hr-pill-lime::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+[data-theme=light] .hr-pill-lime{background:rgba(58,96,0,.09);border-color:rgba(58,96,0,.28)}
+[data-theme=light] .hr-pill-lime::before{background:#3A6000;box-shadow:none}
+
+.hr-h1{
+  display:flex;flex-direction:column;gap:.12em;
+  font:800 clamp(1.95rem,5vw,4.25rem)/1.04 var(--display);
+  letter-spacing:-.035em;margin-bottom:.8rem;
+  overflow-wrap:break-word;word-break:break-word;
+}
+.hr-hi{font-size:.58em;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.hr-name{color:var(--lime-text);text-shadow:0 0 38px rgba(200,255,46,.22)}
+[data-theme=light] .hr-name{text-shadow:none}
+.hr-role{min-height:1.35em;margin-bottom:.9rem;font-size:clamp(.95rem,1.6vw,1.18rem);color:var(--ink);opacity:.92}
+.hr-lead{margin-bottom:1.45rem;font-size:1.02rem;line-height:1.65;max-width:34rem}
+.hr-cta{gap:.65rem;margin-bottom:1.4rem}
+.hr-cta .btn{padding:.68rem 1.2rem;font-size:.92rem}
+.hr-divider{height:1px;background:var(--line);max-width:34rem;margin-bottom:1.1rem}
+.hr-skills{display:flex;flex-wrap:wrap;gap:.45rem;max-width:34rem;margin-bottom:1.25rem}
+.hr-skills li{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.34rem .8rem;border-radius:10px;font-size:.82rem;font-weight:500;
+  color:var(--ink);background:var(--glass);border:1px solid var(--line);
+  transition:border-color var(--t),background var(--t),transform var(--t) var(--ease);
+}
+.hr-skills li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime)}
+[data-theme=light] .hr-skills li::before{background:#3A6000}
+.hr-skills li:hover{border-color:rgba(200,255,46,.45);background:var(--glass-hi);transform:translateY(-2px)}
+.hr-social{margin-bottom:0}
+
+.hr-hero-photo{
+  position:relative;min-height:min(74vh,600px);
+  display:flex;align-items:flex-end;justify-content:center;
+  min-width:0;overflow:visible;
+}
+.hr-glow{
+  position:absolute;left:50%;top:45%;width:min(105%,480px);aspect-ratio:1;translate:-50% -50%;
+  border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(200,255,46,.22),rgba(200,255,46,.06) 46%,transparent 72%);
+  filter:blur(32px);
+}
+[data-theme=light] .hr-glow{background:radial-gradient(circle,rgba(160,220,20,.26),transparent 70%)}
+.hr-hero-photo>img{
+  position:relative;z-index:1;
+  height:min(72vh,590px);width:auto;max-width:100%;
+  object-fit:contain;object-position:bottom center;
+  -webkit-mask-image:linear-gradient(to bottom,#000 74%,transparent 100%);
+          mask-image:linear-gradient(to bottom,#000 74%,transparent 100%);
+  filter:drop-shadow(0 18px 40px rgba(0,0,0,.45));
+}
+.hr-fade{
+  position:absolute;left:0;right:0;bottom:0;height:28%;z-index:2;pointer-events:none;
+  background:linear-gradient(to top,var(--bg) 10%,transparent);
+}
+.hr-float{
+  position:absolute;left:0;bottom:22%;z-index:3;
+  display:flex;align-items:center;gap:.65rem;padding:.65rem .95rem;border-radius:16px;
+  box-shadow:var(--shadow);pointer-events:none;
+  animation:hrFloat 5s ease-in-out infinite;
+}
+@keyframes hrFloat{50%{transform:translateY(-6px)}}
+.hr-float-dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);flex:none}
+[data-theme=light] .hr-float-dot{background:#3A6000;box-shadow:none}
+.hr-float small{display:block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.1}
+.hr-float strong{display:block;font:700 .88rem/1.2 var(--display);color:var(--ink)}
+.hr-lockup{
+  position:absolute;right:0;bottom:10%;z-index:3;text-align:right;pointer-events:none;
+  padding:0;background:transparent;border:0;
+  text-shadow:0 4px 24px rgba(0,0,0,.65);
+}
+[data-theme=light] .hr-lockup{text-shadow:none}
+.hr-lockup span{display:block;font:700 .8rem/1.1 var(--display);letter-spacing:.16em;color:var(--lime-text);margin-bottom:.15rem}
+.hr-lockup strong{display:block;font:800 clamp(1.35rem,2.4vw,2.05rem)/.98 var(--display);color:var(--ink);letter-spacing:-.02em}
+
+.hr-scroll{
+  position:relative;z-index:3;margin:.4rem auto 2.2rem;width:max-content;
+  display:flex;flex-direction:column;align-items:center;gap:.45rem;
+  color:var(--muted);font-size:.72rem;font-weight:600;letter-spacing:.12em;transition:color var(--t);
+}
+.hr-scroll:hover{color:var(--lime-text)}
+.hr-mouse{width:1.2rem;height:1.85rem;border-radius:999px;border:1.5px solid var(--line);position:relative}
+.hr-mouse::after{
+  content:"";position:absolute;left:50%;top:.35rem;width:3px;height:5px;border-radius:99px;
+  background:var(--lime);translate:-50% 0;animation:hrWheel 1.6s ease-in-out infinite;
+}
+[data-theme=light] .hr-mouse::after{background:#3A6000}
+@keyframes hrWheel{50%{translate:-50% 8px;opacity:.35}}
+
+/* ----- BAGIAN 2: ABOUT ME ----- */
+.ab-sec{overflow-x:clip}
+.ab-grid{
+  grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  gap:3rem;align-items:center;
+}
+.ab-photo{
+  position:relative;display:flex;align-items:flex-end;justify-content:center;
+  min-height:460px;min-width:0;
+}
+.ab-photo::before{
+  content:"";position:absolute;left:50%;top:46%;width:min(95%,390px);aspect-ratio:1;
+  translate:-50% -50%;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(200,255,46,.18),rgba(200,255,46,.04) 50%,transparent 72%);
+  filter:blur(30px);
+}
+[data-theme=light] .ab-photo::before{background:radial-gradient(circle,rgba(160,220,20,.24),transparent 70%)}
+.ab-frame{
+  width:100%;aspect-ratio:auto;min-height:460px;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  border-radius:0;overflow:visible;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.ab-frame img{
+  position:relative;z-index:1;
+  height:min(540px,68vh);width:auto;max-width:100%;
+  object-fit:contain;object-position:bottom center;
+  filter:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
+          mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
+}
+.ab-frame-fade{display:none}
+.ab-badge{left:0;right:auto;bottom:6%;z-index:3}
+
+.ab-copy{min-width:0}
+.ab-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.45rem 1.2rem;margin-bottom:1.1rem}
+.ab-title{margin-bottom:0!important;text-transform:uppercase;letter-spacing:-.03em}
+.ab-title em{font-style:normal;color:var(--lime-text)}
+.ab-subrole{font-size:.86rem;font-weight:600;color:var(--muted)}
+.ab-copy>p{max-width:44rem;margin-bottom:.85rem}
+
+.ab-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin:1.35rem 0 1.25rem}
+.ab-card{border-radius:16px;padding:.9rem .85rem;display:flex;flex-direction:column;gap:.38rem;min-width:0}
+.ab-card:hover{transform:translateY(-4px);border-color:rgba(200,255,46,.42);box-shadow:var(--glow)}
+.ab-ic{
+  width:2rem;height:2rem;border-radius:9px;display:grid;place-items:center;margin-bottom:.15rem;
+  background:rgba(200,255,46,.12);border:1px solid rgba(200,255,46,.3);color:var(--lime-text);flex:none;
+}
+[data-theme=light] .ab-ic{background:rgba(58,96,0,.1);border-color:rgba(58,96,0,.25)}
+.ab-ic svg{width:1rem;height:1rem}
+.ab-card b{font:700 .76rem/1.25 var(--display);text-transform:uppercase;letter-spacing:.01em;color:var(--ink);overflow-wrap:anywhere}
+.ab-card span{font-size:.78rem;line-height:1.4;color:var(--muted)}
+
+.ab-quote{margin:0 0 1.25rem;max-width:none;font-size:.98rem;padding:.95rem 1.2rem}
+.ab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-bottom:1.25rem}
+.ab-stats li{border-radius:16px;padding:.9rem 1rem;display:grid;gap:.15rem;min-width:0}
+.ab-stats strong{font:800 clamp(1.3rem,2.4vw,1.85rem)/1.05 var(--display);color:var(--lime-text)}
+.ab-stats span{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.ab-divider{height:1px;background:var(--line);margin:.2rem 0 1.2rem}
+
+/* ----- RESPONSIVE BREAKPOINTS (TERURUT RAPI DI BAWAH BASE RULES) ----- */
+@media (max-width:1140px){
+  .ab-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media (max-width:1024px){
+  .hr-hero-grid,.ab-grid{
+    grid-template-columns:1fr;
+    min-height:auto;
+    gap:2rem;
+  }
+  .hr-hero-copy{padding-bottom:.5rem}
+  .hr-hero-photo{min-height:380px}
+  .hr-hero-photo>img{height:min(460px,54vh)}
+  .hr-bg-wm{top:22%;translate:-50% 0}
+  .ab-photo{max-width:380px;width:100%;margin:0 auto;min-height:340px}
+  .ab-frame{min-height:340px}
+  .ab-frame img{height:min(420px,50vh)}
+  .ab-badge{left:0;bottom:4%}
+}
+
+@media (max-width:620px){
+  .hr-hero{padding-top:6.2rem}
+  .hr-bg-wm{top:14%;font-size:clamp(2.8rem,15vw,4.5rem)}
+  .hr-pills{gap:.45rem}
+  .hr-pill-lime,.hr-pills .avail{font-size:.76rem;padding:.3rem .78rem}
+  .hr-h1{font-size:clamp(1.75rem,8.5vw,2.55rem)}
+  .hr-role{font-size:.94rem;min-height:2.4em}
+  .hr-lead{font-size:.96rem;margin-bottom:1.2rem}
+  .hr-cta{gap:.5rem}
+  .hr-cta .btn{padding:.6rem 1rem;font-size:.86rem}
+  .hr-skills li{font-size:.78rem;padding:.3rem .7rem}
+  .hr-hero-photo{min-height:330px;padding-bottom:.5rem}
+  .hr-hero-photo>img{height:min(360px,46vh)}
+  .hr-float{left:0;bottom:auto;top:6%;padding:.48rem .75rem;border-radius:13px}
+  .hr-float small{font-size:.62rem}
+  .hr-float strong{font-size:.78rem}
+  .hr-lockup{right:0;bottom:6%}
+  .hr-lockup span{font-size:.68rem}
+  .hr-lockup strong{font-size:1.15rem}
+  .hr-scroll{margin:.6rem auto 1.6rem}
+
+  .ab-photo,.ab-frame{min-height:300px}
+  .ab-frame img{height:min(340px,44vh)}
+  .ab-badge{padding:.75rem 1rem;max-width:10.5rem}
+  .ab-badge strong{font-size:2.1rem}
+  .ab-badge span{font-size:.78rem}
+  .ab-head{gap:.3rem}
+  .ab-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .ab-card{padding:.8rem .75rem}
+  .ab-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  .ab-stats li{padding:.7rem .65rem}
+  .ab-stats strong{font-size:1.1rem}
+  .ab-stats span{font-size:.66rem;letter-spacing:.03em}
+}
+
+@media (max-width:420px){
+  .ab-cards{grid-template-columns:1fr}
+  .ab-stats{grid-template-columns:1fr}
+  .hr-cta .btn{flex:1 1 auto;justify-content:center}
+  .hr-float{padding:.42rem .65rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hr-float,.hr-mouse::after{animation:none}
+}
+.brand-logo{
+  height:30px;
+  width:auto;
+  display:block;
+  object-fit:contain;
+}
+/* Biar logo putih otomatis jadi gelap pas ganti ke Light Mode */
+[data-theme=light] .brand-logo{
+  filter:invert(1);
+}
+@media (max-width:480px){
+  .brand-logo{height:24px}
+}
+/* Logo Navbar */
+.brand{display:inline-flex;align-items:center;gap:.55rem}
+.brand-logo{
+  height:30px;
+  width:auto;
+  display:block;
+  object-fit:contain;
+  mix-blend-mode:screen;
+}
+[data-theme=light] .brand-logo{
+  filter:invert(1);
+  mix-blend-mode:multiply;
+}
+@media (max-width:480px){
+  .brand-logo{height:24px}
+}
 </style>
 </head>
 <body>
@@ -741,7 +1007,10 @@ html{scroll-padding-top:7.2rem}
 
 <header class="nav-wrap" id="navwrap">
   <nav class="nav glass" id="mainNav" aria-label="Navigasi utama">
-    <a class="brand" href="#home" aria-label="Muhammad Dandi"><i></i>Dandi</a>
+    <a class="brand" href="#home" aria-label="Muhammad Dandi">
+  <i></i>
+  <img src="images/logo-portfolio.png" alt="Portfolio Muhammad Dandi" class="brand-logo">
+</a>
     <ul class="links" id="menu">
       <li><a href="#home" data-i18n="nav.home"></a></li>
       <li><a href="#about" data-i18n="nav.about"></a></li>
@@ -759,15 +1028,21 @@ html{scroll-padding-top:7.2rem}
 </header>
 
 <main id="main">
-  <section id="home" class="hero" aria-labelledby="h1">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="avail glass" data-hero style="--d:0" data-i18n="hero.avail"></p>
-        <p class="hi" data-hero style="--d:1" data-i18n="hero.hi"></p>
-        <h1 id="h1" data-hero style="--d:2">Muhammad Dandi</h1>
-        <p class="role" data-hero style="--d:3"><span class="sr">Marketing Communication Manager</span><span id="typed" aria-hidden="true"></span><i class="caret" aria-hidden="true"></i></p>
-        <p class="lead" data-hero style="--d:4" data-i18n="hero.desc"></p>
-        <div class="cta-row" data-hero style="--d:5">
+  <section id="home" class="hero hr-hero" aria-labelledby="h1">
+    <div class="hr-bg-wm" aria-hidden="true">PORTFOLIO</div>
+    <div class="wrap hero-grid hr-hero-grid">
+      <div class="hero-copy hr-hero-copy">
+        <div class="hr-pills" data-hero style="--d:0">
+          <span class="hr-pill-lime" data-i18n="hero.expPill"></span>
+          <p class="avail glass" data-i18n="hero.avail"></p>
+        </div>
+        <h1 id="h1" class="hr-h1" data-hero style="--d:1">
+          <span class="hr-hi" data-i18n="hero.hi"></span>
+          <span class="hr-name">Muhammad Dandi</span>
+        </h1>
+        <p class="role hr-role" data-hero style="--d:2"><span class="sr">Marketing Communication Manager</span><span id="typed" aria-hidden="true"></span><i class="caret" aria-hidden="true"></i></p>
+        <p class="lead hr-lead" data-hero style="--d:3" data-i18n="hero.desc"></p>
+        <div class="cta-row hr-cta" data-hero style="--d:4">
           <a class="btn btn-lime" href="CV-Muhammad-Dandi.pdf" download="CV-Muhammad-Dandi.pdf">
             <span data-i18n="hero.cv"></span>
             <svg class="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
@@ -776,29 +1051,53 @@ html{scroll-padding-top:7.2rem}
             <span data-i18n="hero.cert"></span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
           </a>
+          <a class="btn btn-glass" href="#contact">
+            <span data-i18n="hero.contact"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
         </div>
-        <ul class="social" data-hero style="--d:6" id="heroSocial"></ul>
+        <div class="hr-divider" data-hero style="--d:5"></div>
+        <ul class="hr-skills" data-hero style="--d:5" id="heroSkills"></ul>
+        <ul class="social hr-social" data-hero style="--d:6" id="heroSocial"></ul>
       </div>
-      <div class="hero-photo" data-hero style="--d:3">
-        <div class="arch" aria-hidden="true"></div>
+      <div class="hero-photo hr-hero-photo" data-hero style="--d:3">
+        <div class="hr-glow" aria-hidden="true"></div>
         <img src="images/foto.webp" width="550" height="800" alt="Foto Muhammad Dandi" fetchpriority="high">
-        <a class="spin" href="#projects" data-i18n-label="hero.scroll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <div class="hr-fade" aria-hidden="true"></div>
+        </div>
+        <div class="hr-lockup" aria-hidden="true">
+          <span>MARCOMM</span>
+          <strong>MANAGER</strong>
+        </div>
       </div>
     </div>
+    <a class="hr-scroll" href="#about" data-i18n-label="hero.scroll">
+      <span class="hr-mouse" aria-hidden="true"></span>
+      <small data-i18n="hero.scrollTxt"></small>
+    </a>
     <div class="tape" aria-hidden="true"><div class="track" id="track"></div></div>
   </section>
 
-  <section id="about" class="sec" aria-labelledby="aboutT">
-    <div class="wrap about-grid">
-      <div class="about-photo" data-reveal>
-        <div class="frame"><img src="images/foto-2.webp" width="306" height="585" alt="Potret Muhammad Dandi" loading="lazy" decoding="async"></div>
-        <div class="badge-card glass"><strong>5+</strong><span data-i18n="about.badge"></span></div>
+  <section id="about" class="sec ab-sec" aria-labelledby="aboutT">
+    <div class="wrap about-grid ab-grid">
+      <div class="about-photo ab-photo" data-reveal>
+        <div class="frame ab-frame">
+          <img src="images/foto-2.webp" width="306" height="585" alt="Potret Muhammad Dandi" loading="lazy" decoding="async">
+          <div class="ab-frame-fade" aria-hidden="true"></div>
+        </div>
+        <div class="badge-card glass ab-badge"><strong>5+</strong><span data-i18n="about.badge"></span></div>
       </div>
-      <div class="about-copy" data-reveal style="--d:2">
-        <h2 class="h2" id="aboutT" data-i18n="about.title"></h2>
+      <div class="about-copy ab-copy" data-reveal style="--d:2">
+        <div class="ab-head">
+          <h2 class="h2 ab-title" id="aboutT"><span data-i18n="about.titleLead"></span> <em data-i18n="about.titleAccent"></em></h2>
+          <span class="ab-subrole" data-i18n="about.subrole"></span>
+        </div>
         <p data-i18n="about.p1"></p>
         <p data-i18n="about.p2"></p>
-        <blockquote class="quote" data-i18n="about.quote"></blockquote>
+        <div class="ab-cards" id="aboutCards"></div>
+        <blockquote class="quote ab-quote" data-i18n="about.quote"></blockquote>
+        <ul class="ab-stats" id="aboutStats"></ul>
+        <div class="ab-divider"></div>
         <h3 data-i18n="about.interests"></h3>
         <ul class="tags" id="interests"></ul>
       </div>
@@ -914,13 +1213,17 @@ id:{
   "nav.aria":"Navigasi utama",
   "nav.home":"Beranda","nav.about":"Tentang","nav.exp":"Pengalaman","nav.skills":"Keahlian","nav.projects":"Proyek","nav.contact":"Kontak",
   "theme.toggle":"Ganti tema terang atau gelap","menu.open":"Buka menu","menu.close":"Tutup menu",
+  "hero.expPill":"5+ tahun pengalaman",
   "hero.avail":"Terbuka untuk peluang full-time & kolaborasi",
+  "hero.contact":"Hubungi saya",
+  "hero.floatK":"Pertumbuhan tahunan",
+  "hero.scrollTxt":"GULIR KE BAWAH",
   "hero.hi":"Halo, saya",
-  "hero.desc":"Saya membantu brand dan bisnis meningkatkan brand awareness dan engagement lewat strategi komunikasi yang kreatif dan terukur.",
+  "hero.desc":"Marketing Communication Manager dengan 5+ tahun pengalaman memimpin tim kreatif, mengelola kampanye digital–offline terpadu, serta mendorong pertumbuhan brand awareness dan akuisisi berbasis data.",
   "hero.cv":"Unduh CV","hero.cert":"Sertifikat","hero.scroll":"Turun ke proyek",
-  "about.badge":"tahun merancang komunikasi terpadu","about.title":"Tentang Saya",
-  "about.p1":"Saya profesional marketing communication dengan pengalaman lebih dari lima tahun merancang dan menjalankan strategi pemasaran terpadu.",
-  "about.p2":"Saya mengelola berbagai kanal komunikasi, mulai dari digital marketing, sosial media, desain, public relations, sampai iklan, untuk menaikkan brand awareness dan engagement lewat kampanye yang kreatif dan terukur.",
+  "about.badge":"tahun merancang komunikasi terpadu","about.title":"Tentang Saya","about.titleLead":"TENTANG","about.titleAccent":"SAYA.","about.subrole":"Marketing Communication Manager · PT Sumber Data Indonesia",
+  "about.p1":"Saya adalah Marketing Communication Manager dengan pengalaman lebih dari 5 tahun memimpin perencanaan strategis dan eksekusi kampanye terpadu di industri teknologi/ISP maupun e-commerce.",
+  "about.p2":"Terbiasa mengelola tim lintas fungsi (content, design, social media, dan PR) serta mengintegrasikan kanal digital, event, sponsorship, dan paid media untuk mengubah strategi brand menjadi dampak bisnis yang terukur.",
   "about.quote":"Mengubah ide kreatif menjadi kampanye komunikasi yang berdampak dan terukur.",
   "about.interests":"Minat profesional",
   "exp.title":"Pengalaman dan perjalanan karier","exp.intro":"Dari mengelola sosial media kampus sampai memimpin tim marketing communication.",
@@ -931,8 +1234,8 @@ id:{
   "f.all":"Semua","f.event":"Event","f.campaign":"Campaign","f.design":"Desain","f.visual":"Visual event","f.ads":"Iklan dan SEO",
   "m.prev":"Sebelumnya","m.next":"Berikutnya","m.role":"Peran dan kontribusi","m.tools":"Tools dan platform","m.details":"Rincian performa",
   "ach.title":"Pencapaian dan sorotan","ach.intro":"Ringkasan dampak bisnis, pertumbuhan kanal, dan skala tim yang saya kelola.",
-  "banner.title":"Tertarik berdiskusi soal tim atau brand Anda?","banner.btn":"Chat lewat WhatsApp",
-  "contact.title":"Mari terhubung","contact.intro":"Terbuka untuk posisi Marketing Communication Manager, konsultasi strategi brand, maupun kolaborasi kampanye. Hubungi saya lewat email, WhatsApp, atau formulir di samping.",
+  "banner.title":"Mari bangun pertumbuhan brand bersama","banner.btn":"Chat lewat WhatsApp",
+  "contact.title":"Mari terhubung","contact.intro":"Terbuka untuk peluang full-time sebagai Marketing Communication Manager/Lead maupun kolaborasi strategi brand. Silakan hubungi saya melalui email, WhatsApp, atau formulir di samping.",
   "c.copy":"Salin email","c.copied":"Email disalin ke clipboard!","c.copyFail":"Gagal menyalin otomatis. Email: ",
   "f.name":"Nama","f.email":"Email","f.type":"Topik / kebutuhan","f.msg":"Pesan","f.send":"Kirim pesan",
   "t.hiring":"Peluang karier / undangan interview","t.strategy":"Strategi komunikasi dan campaign","t.design":"Desain grafis atau branding","t.ads":"Iklan digital dan SEO","t.event":"Event dan sponsorship","t.other":"Lainnya",
@@ -947,13 +1250,17 @@ en:{
   "nav.aria":"Main navigation",
   "nav.home":"Home","nav.about":"About","nav.exp":"Experience","nav.skills":"Skills","nav.projects":"Projects","nav.contact":"Contact",
   "theme.toggle":"Switch between light and dark theme","menu.open":"Open menu","menu.close":"Close menu",
+  "hero.expPill":"5+ years of experience",
   "hero.avail":"Open to full-time roles & collaborations",
+  "hero.contact":"Contact me",
+  "hero.floatK":"Annual growth",
+  "hero.scrollTxt":"SCROLL DOWN",
   "hero.hi":"Hello, I’m",
-  "hero.desc":"I help brands and businesses elevate their brand awareness and engagement through creative and measurable communication strategies.",
+  "hero.desc":"Marketing Communication Manager with 5+ years of experience leading cross-functional creative teams, orchestrating integrated digital and offline campaigns, and driving data-backed brand growth and customer acquisition.",
   "hero.cv":"Download CV","hero.cert":"Certificates","hero.scroll":"Scroll to projects",
-  "about.badge":"years designing integrated communication","about.title":"About Me",
-  "about.p1":"I am a marketing communications professional with over five years of experience designing and implementing integrated marketing strategies.",
-  "about.p2":"I manage multiple communication channels, including digital marketing, social media, design, public relations, and advertising, to increase brand awareness and engagement through creative and measurable campaigns.",
+  "about.badge":"years designing integrated communication","about.title":"About Me","about.titleLead":"ABOUT","about.titleAccent":"ME.","about.subrole":"Marketing Communication Manager · PT Sumber Data Indonesia",
+  "about.p1":"I am a Marketing Communication Manager with 5+ years of experience leading strategic planning and integrated campaign execution across the tech/ISP and e-commerce sectors.",
+  "about.p2":"Experienced in managing cross-functional teams across content, design, social media, and PR—connecting digital channels, events, sponsorships, and paid media to turn brand strategy into measurable business impact.",
   "about.quote":"Turning creative ideas into impactful and measurable communication campaigns.",
   "about.interests":"Professional interests",
   "exp.title":"Experience and career journey","exp.intro":"From running a campus’s social media to leading a marketing communication team.",
@@ -965,7 +1272,7 @@ en:{
   "m.prev":"Previous","m.next":"Next","m.role":"Role and contribution","m.tools":"Tools and platforms","m.details":"Performance breakdown",
   "ach.title":"Achievements and highlights","ach.intro":"A snapshot of business impact, channel growth, and team scope I have managed.",
   "banner.title":"Interested in working together?","banner.btn":"Chat on WhatsApp",
-  "contact.title":"Let’s connect","contact.intro":"Open to Marketing Communication Manager roles, brand strategy consulting, and campaign collaborations. Reach out via email, WhatsApp, or the form.",
+  "contact.title":"Let’s connect","contact.intro":"Open to full-time Marketing Communication Manager/Lead opportunities and brand strategy collaborations. Reach out via email, WhatsApp, or the form.",
   "c.copy":"Copy email","c.copied":"Email copied to clipboard!","c.copyFail":"Could not copy automatically. Email: ",
   "f.name":"Name","f.email":"Email","f.type":"Topic / inquiry","f.msg":"Message","f.send":"Send message",
   "t.hiring":"Career opportunity / interview invitation","t.strategy":"Communication strategy and campaigns","t.design":"Graphic design or branding","t.ads":"Digital ads and SEO","t.event":"Events and sponsorship","t.other":"Something else",
@@ -977,17 +1284,36 @@ en:{
 }};
 
 /* ---------- Konten dua bahasa: [Indonesia, English] ---------- */
+const HERO_SKILLS = [
+  ["Campaign Strategy","Campaign Strategy"],
+  ["Brand & Visual","Brand & Visual"],
+  ["Event & Sponsorship","Event & Sponsorship"],
+  ["Meta & Google Ads","Meta & Google Ads"],
+  ["SEO & Analytics","SEO & Analytics"],
+  ["Team Leadership","Team Leadership"]
+];
+const ABOUT_CARDS = [
+  { ic:"mega", t:["Strategi","Strategy"], d:["Kampanye digital & offline terpadu.","Integrated digital & offline campaigns."] },
+  { ic:"pen", t:["Kreatif","Creative"], d:["Brand identity, UI/UX & desain visual.","Brand identity, UI/UX & visual design."] },
+  { ic:"chart", t:["Digital & Ads","Digital & Ads"], d:["Meta/Google Ads, SEO & analitik.","Meta/Google Ads, SEO & analytics."] },
+  { ic:"users", t:["Kepemimpinan","Leadership"], d:["Memimpin tim 6 orang & eksekusi event.","Leading a 6-person team & flagship events."] }
+];
+const ABOUT_STATS = [
+  { v:"+226%", l:["Engagement / thn","Engagement / yr"] },
+  { v:"2,2 jt", l:["Views / thn","Views / yr"] },
+  { v:"1.666", l:["Pelanggan promo","Promo customers"] }
+];
 const INTERESTS = [["Storytelling kreatif","Creative storytelling"],["Strategi berbasis data","Data-driven strategy"],["Event dan sponsorship","Events and sponsorship"],["Branding visual","Visual branding"]];
 const MARQUEE = [["Desain grafis","Graphic design"],["Digital marketing","Digital marketing"],["Sosial media","Social media"],["UI/UX design","UI/UX design"],["Content creation","Content creation"],["Event dan sponsorship","Events and sponsorship"],["Iklan dan SEO","Ads and SEO"]];
 
 const EXP = [
   { org:"PT Sumber Data Indonesia", place:"Jakarta", role:["Marketing Communication Manager","Marketing Communication Manager"], from:["Jan 2022","Jan 2022"], to:null,
     resp:[
-      ["Menyusun dan menjalankan strategi marketing communication tahunan untuk meningkatkan brand awareness.","Developed and executed the annual marketing communication strategy to grow brand awareness."],
-      ["Mengelola tim berisi 6 orang: content, design, social media, dan PR.","Managed a team of 6 across content, design, social media, and PR."],
-      ["Mengawasi produksi konten digital (Instagram, TikTok, website, ads) dan kampanye offline.","Oversaw digital content production (Instagram, TikTok, website, ads) and offline campaigns."],
-      ["Mengelola event perusahaan: launching, gathering, gala dinner, dan sponsorship.","Managed company events: launches, gatherings, gala dinners, and sponsorships."],
-      ["Memantau KPI marcomm dan menyusun laporan performa bulanan dan tahunan untuk manajemen.","Tracked marcomm KPIs and prepared monthly and annual performance reports for management."]
+      ["Merancang dan memimpin eksekusi strategi marketing communication tahunan yang selaras dengan target pertumbuhan brand dan akuisisi.","Architected and led the annual marketing communication strategy aligned with brand growth and customer acquisition targets."],
+      ["Memimpin tim lintas fungsi berisi 6 orang (content, design, social media, dan PR), mulai dari perencanaan sprint hingga evaluasi performa.","Led a 6-person cross-functional team across content, design, social media, and PR—from sprint planning to performance reviews."],
+      ["Mengarahkan produksi kampanye terpadu di kanal digital (Instagram, TikTok, website, ads) dan aktivasi offline untuk menjaga konsistensi pesan brand.","Directed integrated campaign production across digital channels (Instagram, TikTok, website, ads) and offline activations to ensure consistent brand messaging."],
+      ["Memimpin perencanaan hingga eksekusi event dan sponsorship berskala besar—termasuk peluncuran produk, turnamen esports, konser, dan gala dinner.","Spearheaded end-to-end execution of flagship events and sponsorships—including product launches, esports tournaments, concerts, and gala dinners."],
+      ["Mengelola pelaporan KPI marcomm bulanan dan tahunan bagi jajaran manajemen guna mengoptimalkan alokasi strategi dan anggaran kampanye.","Delivered monthly and annual marcomm KPI reporting to leadership to optimize campaign strategy and budget allocation."]
     ],
     ach:[
       ["Engagement rate sosial media naik 226% per tahun.","Social media engagement rate up 226% per year."],
@@ -1066,7 +1392,7 @@ const METRICS = [
 const PROJECTS = [
   { g:"event", img:"zetta-championship", title:"Zetta Championship", cat:["Event esports","Esports event"], yr:["Agustus 2024","August 2024"],
     desc:["Turnamen esports dengan slogan Never Surrender untuk memperkenalkan Zetta kepada masyarakat Kediri dan sekitarnya.","An esports tournament built around the Never Surrender slogan to introduce Zetta to the people of Kediri and surrounding areas."],
-    stats:[["800+ peserta dan penonton","800+ participants and spectators"],["Reach 49K","Reach 49K"],["Impressions 85K","Impressions 85K"],["Engagement 8K","Engagement 8K"],["500 data leads","500 data leads"]], role:ROLE_ZETTA, tools:[],
+    stats:[["800+ peserta dan penonton","800+ participants and spectators"],["Reach 49K","Reach 49K"],["Impressions 85K","Impressions 85K"],["Engagement 8K","Engagement 8K"],["500 data leads","500 data leads"]], role:ROLE_ZETTA, tools:["Meta Ads","Instagram","TikTok","Figma","Adobe Illustrator"],
     goal:[
       ["Menciptakan lingkungan kompetitif dan mengapresiasi pemain terbaik untuk mendukung perkembangan industri esports Indonesia.","Creating a competitive environment and recognizing top players to support the growth of Indonesia’s esports industry."],
       ["Slogan Never Surrender menyuarakan semangat kompetitif para gamer dan mendorong mereka terus berjuang meraih kemenangan.","The Never Surrender slogan voices the gamers’ competitive spirit and pushes them to keep fighting for the win."],
@@ -1074,20 +1400,14 @@ const PROJECTS = [
       ["Branding lewat event game online karena game online membutuhkan jaringan internet yang cepat.","Branding through an online game event, since online games need a fast internet connection."]
     ],
     gallery:[
-      {src:"zetta-championship-1.jpg", alt:["Dokumentasi Zetta Championship 1","Zetta Championship documentation 1"]},
-      {src:"zetta-championship-2.jpg", alt:["Dokumentasi Zetta Championship 2","Zetta Championship documentation 2"]},
-      {src:"zetta-championship-3.jpg", alt:["Dokumentasi Zetta Championship 3","Zetta Championship documentation 3"]},
-      {src:"zetta-championship-4.jpg", alt:["Dokumentasi Zetta Championship 4","Zetta Championship documentation 4"]},
-      {src:"zetta-championship-5.jpg", alt:["Dokumentasi Zetta Championship 5","Zetta Championship documentation 5"]},
-      {src:"zetta-championship-6.jpg", alt:["Dokumentasi Zetta Championship 6","Zetta Championship documentation 6"]},
-      {src:"zetta-championship-7.jpg", alt:["Dokumentasi Zetta Championship 7","Zetta Championship documentation 7"]},
-      {src:"zetta-championship-8.jpg", alt:["Dokumentasi Zetta Championship 8","Zetta Championship documentation 8"]},
-      {src:"zetta-championship-9.jpg", alt:["Dokumentasi Zetta Championship 9","Zetta Championship documentation 9"]},
-      {src:"zetta-championship-10.jpg", alt:["Dokumentasi Zetta Championship 10","Zetta Championship documentation 10"]},
+      {src:"zetta-championship-1.jpg", alt:["Panggung utama Zetta Championship","Zetta Championship main stage"]},
+      {src:"zetta-championship-2.jpg", alt:["Peserta bertanding","Participants competing"]},
+      {src:"zetta-championship-3.jpg", alt:["Penonton menyaksikan turnamen","Spectators watching the tournament"]},
+      {src:"zetta-championship-4.jpg", alt:["Booth Zetta","Zetta booth"]}
     ] },
   { g:"campaign", img:"campaign-digital", title:["Rangkaian campaign digital","Digital campaign series"], cat:["Digital campaign","Digital campaign"], yr:["Agustus 2024 – Desember 2025","August 2024 – December 2025"],
     desc:["Tujuh campaign sosial media, dari #NeverSurrender sampai Hemat Tetap Sat Set, dioptimalkan lewat konten series Zeries.","Seven social media campaigns, from #NeverSurrender to Hemat Tetap Sat Set, optimized with the Zeries content series."],
-    stats:[["#KebersamaanBaru reach 130K","#KebersamaanBaru reach 130K"],["#SemuaJadiMudah impressions 2,88× vs Nov 2024","#SemuaJadiMudah impressions 2.88× vs Nov 2024"],["#NeverSurrender impressions 85K","#NeverSurrender impressions 85K"]], role:ROLE_ZETTA, tools:[],
+    stats:[["#KebersamaanBaru reach 130K","#KebersamaanBaru reach 130K"],["#SemuaJadiMudah impressions 2,88× vs Nov 2024","#SemuaJadiMudah impressions 2.88× vs Nov 2024"],["#NeverSurrender impressions 85K","#NeverSurrender impressions 85K"]], role:ROLE_ZETTA, tools:["Meta Ads","Instagram","TikTok","Google Analytics","Canva"],
     det:(f)=>CAMP.map(c=>[`${c[0]} (${c[1]}): reach ${f(c[3])}, impressions ${f(c[4])}, engagement ${f(c[5])}.`,`${c[0]} (${c[2]}): reach ${f(c[3])}, impressions ${f(c[4])}, engagement ${f(c[5])}.`]),
     gallery:[
       {src:"campaign-digital-1.jpg", alt:["Konten #NeverSurrender","#NeverSurrender content"]},
@@ -1097,7 +1417,7 @@ const PROJECTS = [
     ] },
   { g:"event", img:"kediri-half-marathon", title:"Kediri Half Marathon", cat:["Sponsorship","Sponsorship"], yr:["Mei 2025","May 2025"],
     desc:["Free WiFi zone untuk peserta dan panitia, plus booth interaktif untuk promosi produk Zetta di tengah keramaian lomba.","A free WiFi zone for participants and organizers, plus an interactive booth promoting Zetta products amid the race crowd."],
-    stats:[["Reach 20K","Reach 20K"],["Impressions 15K","Impressions 15K"],["Engagement 5K","Engagement 5K"],["150 data leads","150 data leads"],["50 customer promo","50 promo customers"]], role:ROLE_ZETTA, tools:[],
+    stats:[["Reach 20K","Reach 20K"],["Impressions 15K","Impressions 15K"],["Engagement 5K","Engagement 5K"],["150 data leads","150 data leads"],["50 customer promo","50 promo customers"]], role:ROLE_ZETTA, tools:["Instagram","Meta Ads","SketchUp","Adobe Illustrator"],
     process:[
       ["Free WiFi zone mendukung kebutuhan digital peserta dan panitia: registrasi, live update, dan dokumentasi.","A free WiFi zone supported participants and organizers’ digital needs: registration, live updates, and documentation."],
       ["Booth interaktif menjadi titik informasi sekaligus promosi produk Zetta di tengah keramaian peserta dan pengunjung.","An interactive booth served as an information point and a place to promote Zetta products among the crowd."],
@@ -1123,42 +1443,21 @@ const PROJECTS = [
       {src:"mgmp-kediri-1.jpg", alt:["Sesi materi MGMP","MGMP material session"]},
       {src:"mgmp-kediri-2.jpg", alt:["Guru TKJ peserta forum","TKJ teachers at the forum"]}
     ] },
-    { g:"event", img:"elevation-night", title:["Elevation Night","Elevation Night"], cat:["Event Award","Awards event"], yr:["",""],
+  { g:"event", img:"elevation-night", title:["Elevation Night","Elevation Night"], cat:["Event Award","Awards event"], yr:["",""],
     desc:["Malam apresiasi dan penghargaan dengan konsep visual Harmoni Malam Nusantara.","Appreciation and awards night built around the Harmoni Malam Nusantara visual concept."],
     stats:[], role:ROLE_ZETTA, tools:[], det:()=>[],
-    gallery:[
-      {src:"elevation-night-1.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
-      {src:"elevation-night-2.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
-      {src:"elevation-night-3.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
-      {src:"elevation-night-4.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
-      {src:"elevation-night-5.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
-      {src:"elevation-night-6.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
-      {src:"elevation-night-7.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
-      {src:"elevation-night-8.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
-      {src:"elevation-night-9.jpg", alt:["Dokumentasi Elevation Night","Elevation Night documentation"]},
-    ] },
-
+    gallery:["elevation-night.jpg"] },
   { g:"event", img:"semarak-langit-dewa-19", title:["Semarak Langit Dewa 19","Semarak Langit Dewa 19"], cat:["Sponsorship","Sponsorship"], yr:["",""],
     desc:["Aktivasi sponsorship dan brand presence Zetta pada konser Semarak Langit Dewa 19.","Sponsorship activation and Zetta brand presence at the Semarak Langit Dewa 19 concert."],
     stats:[], role:ROLE_ZETTA, tools:[], det:()=>[],
-    gallery:[
-      {src:"semarak-langit-dewa-1.jpg", alt:["Dokumentasi Semarak Langit Dewa 19","Semarak Langit Dewa 19 documentation"]},
-      {src:"semarak-langit-dewa-2.jpg", alt:["Dokumentasi Semarak Langit Dewa 19","Semarak Langit Dewa 19 documentation"]},
-      {src:"semarak-langit-dewa-3.jpg", alt:["Dokumentasi Semarak Langit Dewa 19","Semarak Langit Dewa 19 documentation"]},
-      {src:"semarak-langit-dewa-4.jpg", alt:["Dokumentasi Semarak Langit Dewa 19","Semarak Langit Dewa 19 documentation"]},
-      {src:"semarak-langit-dewa-5.jpg", alt:["Dokumentasi Semarak Langit Dewa 19","Semarak Langit Dewa 19 documentation"]},
-    ] },
+    gallery:["semarak-langit-dewa-19.jpg"] },
   { g:"event", img:"boomfest-kediri", title:["Boomfest Kediri","Boomfest Kediri"], cat:["Sponsorship","Sponsorship"], yr:["",""],
     desc:["Aktivasi sponsorship dan booth promosi Zetta di ajang Boomfest Kediri.","Sponsorship activation and Zetta promotional booth at Boomfest Kediri."],
     stats:[], role:ROLE_ZETTA, tools:[], det:()=>[],
-    gallery:[
-      {src:"boomfest-kediri-1.jpg", alt:["Dokumentasi Boomfest Kediri","Boomfest Kediri documentation"]},
-      {src:"boomfest-kediri-2.jpg", alt:["Dokumentasi Boomfest Kediri","Boomfest Kediri documentation"]},
-    ] },
-
+    gallery:["boomfest-kediri.jpg"] },
   { g:"campaign", img:"promo-pelanggan", title:["Promo Gezit, Kebut, Gaspol, dan SPP","Gezit, Kebut, Gaspol, and SPP promos"], cat:["Promo","Promo"], yr:["Januari – Juli 2024","January – July 2024"],
     desc:["Performa empat promo di Jakarta/KSO, Kediri, Nganjuk, dan Luwuk dengan total 1.666 pelanggan.","Performance of four promos across Jakarta/KSO, Kediri, Nganjuk, and Luwuk reaching 1,666 total customers."],
-    stats:[["Total 1.666 pelanggan","1,666 total customers"],["Gaspol 1.102 pelanggan","Gaspol 1,102 customers"],["Kebut 379 pelanggan","Kebut 379 customers"],["Gezit 144 pelanggan","Gezit 144 customers"],["SPP 41 pelanggan","SPP 41 customers"]], role:ROLE_ZETTA, tools:[],
+    stats:[["Total 1.666 pelanggan","1,666 total customers"],["Gaspol 1.102 pelanggan","Gaspol 1,102 customers"],["Kebut 379 pelanggan","Kebut 379 customers"],["Gezit 144 pelanggan","Gezit 144 customers"],["SPP 41 pelanggan","SPP 41 customers"]], role:ROLE_ZETTA, tools:["Meta Ads","Google Ads","Google Analytics","Canva"],
     det:(f)=>PROMO.map(p=>{const w=p[1].map(c=>`${c[0]} ${f(c[1])}`).join(", ");return [`${p[0]}: ${f(p[2])} pelanggan (${w}).`,`${p[0]}: ${f(p[2])} customers (${w}).`]}),
     gallery:[
       {src:"promo-pelanggan-1.jpg", alt:["Materi promo Gaspol","Gaspol promo material"]},
@@ -1238,20 +1537,7 @@ const PROJECTS = [
       {src:"logo-17.jpg", alt:["Logo Brand 17","Brand 17 logo"]},
       {src:"logo-18.jpg", alt:["Logo Brand 18","Brand 18 logo"]},
       {src:"logo-19.jpg", alt:["Logo Brand 19","Brand 19 logo"]},
-      {src:"logo-20.jpg", alt:["Logo Brand 20","Brand 20 logo"]},
-      {src:"logo-21.jpg", alt:["Logo Brand 6","Brand 6 logo"]},
-      {src:"logo-22.jpg", alt:["Logo Brand 7","Brand 7 logo"]},
-      {src:"logo-23.jpg", alt:["Logo Brand 8","Brand 8 logo"]},
-      {src:"logo-24.jpg", alt:["Logo Brand 9","Brand 9 logo"]},
-      {src:"logo-25.jpg", alt:["Logo Brand 10","Brand 10 logo"]},
-      {src:"logo-26.jpg", alt:["Logo Brand 11","Brand 11 logo"]},
-      {src:"logo-27.jpg", alt:["Logo Brand 12","Brand 12 logo"]},
-      {src:"logo-28.jpg", alt:["Logo Brand 13","Brand 13 logo"]},
-      {src:"logo-29.jpg", alt:["Logo Brand 14","Brand 14 logo"]},
-      {src:"logo-30.jpg", alt:["Logo Brand 15","Brand 15 logo"]},
-      {src:"logo-31.jpg", alt:["Logo Brand 16","Brand 16 logo"]},
-      {src:"logo-32.jpg", alt:["Logo Brand 17","Brand 17 logo"]},
-      {src:"logo-34.jpg", alt:["Logo Brand 18","Brand 18 logo"]},
+      {src:"logo-20.jpg", alt:["Logo Brand 20","Brand 20 logo"]}
     ] },
   { g:"design", img:"makan-bagya", title:"Makan Bagya", cat:["Konten sosial media","Social media content"], yr:["",""],
     desc:["Desain konten Instagram @makan.bagya.","Instagram content design for @makan.bagya."], stats:[], role:"", tools:[], det:()=>[],
@@ -1271,58 +1557,34 @@ const PROJECTS = [
   { g:"design", img:"coffeework", title:"Coffee Work", cat:["Konten sosial media","Social media content"], yr:["",""],
     desc:["Desain konten Instagram @coffeework.id.","Instagram content design for @coffeework.id."], stats:[], role:"", tools:[], det:()=>[],
     gallery:[
-      {src:"coffeework-1.jpg", alt:["Konten feed 1","Feed content 1"]},
-      {src:"coffeework-2.jpg", alt:["Konten feed 2","Feed content 2"]},
-      {src:"coffeework-3.jpg", alt:["Konten feed 3","Feed content 3"]},
-      {src:"coffeework-4.jpg", alt:["Konten feed 4","Feed content 4"]},
-      {src:"coffeework-5.jpg", alt:["Konten feed 5","Feed content 5"]},
-      {src:"coffeework-6.jpg", alt:["Konten feed 6","Feed content 6"]},
-      {src:"coffeework-7.jpg", alt:["Konten feed 7","Feed content 7"]},
-      {src:"coffeework-8.jpg", alt:["Konten feed 8","Feed content 8"]},
-      {src:"coffeework-9.jpg", alt:["Konten feed 9","Feed content 9"]},
-      {src:"coffeework-10.jpg", alt:["Konten feed 10","Feed content 10"]}
+      {src:"coffeework-1.jpg", alt:["Konten feed Coffee Work","Coffee Work feed content"]},
+      {src:"coffeework-2.jpg", alt:["Konten carousel Coffee Work","Coffee Work carousel content"]},
+      {src:"coffeework-3.jpg", alt:["Konten story Coffee Work","Coffee Work story content"]},
+      {src:"coffeework-4.jpg", alt:["Konten promo Coffee Work","Coffee Work promo content"]}
     ] },
   { g:"design", img:"cv-apik", title:"CV Apik", cat:["Konten sosial media","Social media content"], yr:["",""],
     desc:["Desain konten tips karier dan CV untuk @cv.apik.","Career and CV tips content design for @cv.apik."], stats:[], role:"", tools:[], det:()=>[],
     gallery:[
-      {src:"cv-apik-1.jpg", alt:["Konten feed 1","Feed content 1"]},
-      {src:"cv-apik-2.jpg", alt:["Konten feed 2","Feed content 2"]},
-      {src:"cv-apik-3.jpg", alt:["Konten feed 3","Feed content 3"]},
-      {src:"cv-apik-4.jpg", alt:["Konten feed 4","Feed content 4"]},
-      {src:"cv-apik-5.jpg", alt:["Konten feed 5","Feed content 5"]},
-      {src:"cv-apik-6.jpg", alt:["Konten feed 6","Feed content 6"]},
+      {src:"cv-apik-1.jpg", alt:["Tips CV","CV tips"]},
+      {src:"cv-apik-2.jpg", alt:["Tips karier","Career tips"]},
+      {src:"cv-apik-3.jpg", alt:["Konten carousel CV Apik","CV Apik carousel content"]},
+      {src:"cv-apik-4.jpg", alt:["Konten feed CV Apik","CV Apik feed content"]}
     ] },
   { g:"design", img:"mbah-mo", title:"Ayam Panggang Mbah Mo", cat:["Konten sosial media","Social media content"], yr:["",""],
     desc:["Desain konten Instagram bertema Ramadan dan menu andalan untuk @ayampanggangmbahmo.","Instagram content design themed around Ramadan and signature dishes for @ayampanggangmbahmo."], stats:[], role:"", tools:[], det:()=>[],
     gallery:[
-      {src:"mbah-mo-1.jpg", alt:["Konten feed 1","Feed content 1"]},
-      {src:"mbah-mo-2.jpg", alt:["Konten feed 2","Feed content 2"]},
-      {src:"mbah-mo-3.jpg", alt:["Konten feed 3","Feed content 3"]},
-      {src:"mbah-mo-4.jpg", alt:["Konten feed 4","Feed content 4"]},
-      {src:"mbah-mo-5.jpg", alt:["Konten feed 5","Feed content 5"]},
-      {src:"mbah-mo-6.jpg", alt:["Konten feed 6","Feed content 6"]},
-      {src:"mbah-mo-7.jpg", alt:["Konten feed 7","Feed content 7"]},
-      {src:"mbah-mo-8.jpg", alt:["Konten feed 8","Feed content 8"]},
-      {src:"mbah-mo-9.jpg", alt:["Konten feed 9","Feed content 9"]},
-      {src:"mbah-mo-10.jpg", alt:["Konten feed 10","Feed content 10"]},
+      {src:"mbah-mo-1.jpg", alt:["Konten tema Ramadan","Ramadan-themed content"]},
+      {src:"mbah-mo-2.jpg", alt:["Menu andalan","Signature dish"]},
+      {src:"mbah-mo-3.jpg", alt:["Konten promo","Promo content"]},
+      {src:"mbah-mo-4.jpg", alt:["Konten feed Mbah Mo","Mbah Mo feed content"]}
     ] },
   { g:"design", img:"skalanet", title:"Skala Net", cat:["Konten sosial media","Social media content"], yr:["",""],
     desc:["Desain konten Instagram untuk penyedia layanan internet, brand MAC-CLEAR, di @skalanetid.","Instagram content design for the internet service provider, MAC-CLEAR brand, on @skalanetid."], stats:[], role:"", tools:[], det:()=>[],
     gallery:[
-      {src:"skalanet-1.jpg", alt:["Konten feed 1","Feed content 1"]},
-      {src:"skalanet-2.jpg", alt:["Konten promo 1","Promo content 1"]},
-      {src:"skalanet-3.jpg", alt:["Konten carousel 1","Carousel content 1"]},
-      {src:"skalanet-4.jpg", alt:["Konten story 1","Story content 1"]},
-      {src:"skalanet-5.jpg", alt:["Konten feed 2","Feed content 2"]},
-      {src:"skalanet-6.jpg", alt:["Konten promo 2","Promo content 2"]},
-      {src:"skalanet-7.jpg", alt:["Konten carousel 2","Carousel content 2"]},
-      {src:"skalanet-8.jpg", alt:["Konten story 2","Story content 2"]},
-      {src:"skalanet-9.jpg", alt:["Konten feed 3","Feed content 3"]},
-      {src:"skalanet-10.jpg", alt:["Konten promo 3","Promo content 3"]},
-      {src:"skalanet-11.jpg", alt:["Konten carousel 3","Carousel content 3"]},
-      {src:"skalanet-12.jpg", alt:["Konten story 3","Story content 3"]},
-      {src:"skalanet-13.jpg", alt:["Konten carousel 4","Carousel content 4"]},
-      {src:"skalanet-14.jpg", alt:["Konten story 4","Story content 4"]},
+      {src:"skalanet-1.jpg", alt:["Konten feed Skala Net","Skala Net feed content"]},
+      {src:"skalanet-2.jpg", alt:["Konten promo Skala Net","Skala Net promo content"]},
+      {src:"skalanet-3.jpg", alt:["Konten carousel Skala Net","Skala Net carousel content"]},
+      {src:"skalanet-4.jpg", alt:["Konten story Skala Net","Skala Net story content"]}
     ] },
   { g:"ads", img:"seo", title:["Optimasi SEO","SEO optimization"], cat:["SEO","SEO"], yr:["",""],
     desc:["Artikel brand berhasil berada di halaman 1 Google untuk bimbelcpns.com, brilliantacademy.id, dan akses-stan.com.","Brand articles reached page 1 of Google for bimbelcpns.com, brilliantacademy.id, and akses-stan.com."],
@@ -1453,6 +1715,9 @@ function applyLang(){
   const tracks = MARQUEE.map(m => `<span>${esc(tx(m))} ✦</span>`).join("");
   $("#track").innerHTML = tracks + tracks + tracks + tracks;
   $("#interests").innerHTML = INTERESTS.map(i => `<li>${esc(tx(i))}</li>`).join("");
+  $("#heroSkills").innerHTML = HERO_SKILLS.map(s => `<li>${esc(tx(s))}</li>`).join("");
+  $("#aboutCards").innerHTML = ABOUT_CARDS.map(c => `<article class="ab-card glass"><span class="ab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[c.ic]}</svg></span><b>${esc(tx(c.t))}</b><span>${esc(tx(c.d))}</span></article>`).join("");
+  $("#aboutStats").innerHTML = ABOUT_STATS.map(s => `<li class="glass"><strong>${esc(s.v)}</strong><span>${esc(tx(s.l))}</span></li>`).join("");
   renderSocial(); startTyper(); renderTimeline(); renderSkills(); renderMetrics(); renderFilters(); renderProjects(false); renderSelect();
   if (inDetail) { renderDetail(); document.title = tx(PROJECTS[projIndex()].title) + " · " + baseTitle; }
   ["Name","Email","Msg"].forEach(n => { if ($("#e"+n).dataset.key) $("#e"+n).textContent = t($("#e"+n).dataset.key); });
