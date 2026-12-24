@@ -982,7 +982,7 @@ main,section{overflow-x:clip}
   filter:invert(1);
 }
 @media (max-width:480px){
-  .brand-logo{height:24px}
+  .brand-logo{height:50px}
 }
 /* Logo Navbar */
 .brand{display:inline-flex;align-items:center;gap:.55rem}
@@ -999,6 +999,46 @@ main,section{overflow-x:clip}
 }
 @media (max-width:480px){
   .brand-logo{height:24px}
+}
+  /* Rotating Border Light di Pill Navbar Aktif */
+.links a{
+  position:relative;
+  border:1.5px solid transparent;
+}
+.links a[aria-current=true]{
+  color:var(--ink);
+  border-color:transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    conic-gradient(from var(--sk-ang),
+      rgba(255,255,255,.1) 0deg,
+      rgba(255,255,255,.1) 245deg,
+      rgba(200,255,46,.45) 300deg,
+      #C8FF2E 338deg,
+      #F0FFB0 352deg,
+      rgba(255,255,255,.1) 360deg) border-box;
+  animation:skSpin 4s linear infinite;
+  box-shadow:0 0 18px -6px rgba(200,255,46,.45);
+}
+[data-theme=light] .links a[aria-current=true]{
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    conic-gradient(from var(--sk-ang),
+      rgba(10,14,6,.12) 0deg,
+      rgba(10,14,6,.12) 245deg,
+      rgba(110,170,0,.45) 305deg,
+      #3A6000 342deg,
+      #8FBF10 354deg,
+      rgba(10,14,6,.12) 360deg) border-box;
+  box-shadow:0 0 16px -6px rgba(58,96,0,.35);
+}
+@media (prefers-reduced-motion:reduce){
+  .links a[aria-current=true]{
+    animation:none;
+    background:
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      linear-gradient(135deg, rgba(200,255,46,.6), var(--line) 65%) border-box;
+  }
 }
 </style>
 </head>
